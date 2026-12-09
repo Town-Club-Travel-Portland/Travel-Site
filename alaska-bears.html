@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alaska Bear Camp</title>
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9F4;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#1E2422}
+a{color:#284D6A}a:hover{color:#49607F}
+.tc-btn{transition:background-color 300ms,color 300ms,filter 300ms,box-shadow 300ms}
+.tc-gold{font-weight:bold;box-shadow:0 2px 10px rgba(242,179,61,0.35)}.tc-gold:hover{filter:brightness(0.93);box-shadow:0 4px 16px rgba(242,179,61,0.5)}
+.tc-ghost:hover{background:#284D6A !important;color:#FBF9F4 !important}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="width: 100%; background: #FBF9F4; font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif; color: #1E2422">
+
+<header style="border-bottom: 1px solid #E4DED2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="images/logo.png" alt="The Town Club logo" style="width: 56px; height: 56px; object-fit: contain">
+<div style="font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif; font-size: 30px; color: #284D6A">The Town Club</div>
+</div>
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; min-height: 44px">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>
+All Trips</a>
+</div>
+</header>
+
+<section style="position: relative; min-height: 540px; display: flex; align-items: flex-end; overflow: hidden; background: #DCD6C9">
+<template data-if="{{hero.src}}">
+<img src="{{hero.src}}" alt="{{hero.alt}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+</template>
+<template data-if="{{hero.none}}">
+<span style="position: absolute; top: 24px; right: 24px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B615E">[Hero photo from supplier]</span>
+</template>
+<div style="position: relative; width: 100%; background: rgba(29, 58, 81, 0.86); color: #FBF9F4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="display: inline-flex; align-items: center; gap: 10px; background: #FBF9F4; color: #A8321B; border: 3px solid #C43D22; font-size: 15px; font-weight: bold; letter-spacing: 0.16em; text-transform: uppercase; padding: 9px 18px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #C43D22" aria-hidden="true"></span>{{stage}}</span>
+</div>
+<h1 style="margin: 0; font-size: 54px; line-height: 1.1; font-weight: normal">{{name}}</h1>
+<div style="font-size: 19px; color: #E9E3D6">{{subtitle}}</div>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px"><button type="button" class="tc-btn tc-gold" onClick="{{openInterest}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; font-family: inherit; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; background: {{cta}}; color: #1D3A51; border: 1px solid {{cta}}; cursor: pointer">Express Interest</button><span style="display: flex; flex-direction: column; gap: 4px; max-width: 560px"><span style="font-size: 17px; font-weight: bold; color: #FBF9F4">Express interest now</span><span style="font-size: 16px; line-height: 1.5; color: #E9E3D6">{{stageNote}}</span></span></div>
+</div>
+</div>
+</section>
+
+<section aria-label="Trip at a glance" style="background: #FFFFFF; border-bottom: 1px solid #E4DED2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 30px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 22px 32px">
+<template data-for="{{facts}}" data-as="f">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #49607F">{{f.label}}<template data-if="{{f.star}}"><span style="color: #C43D22; font-size: 18px; font-weight: bold; line-height: 0; margin-left: 3px" aria-hidden="true">*</span></template></span>
+<span style="font-size: 19px; line-height: 1.35">{{f.value}}</span>
+</div>
+</template>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 56px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 999 1 520px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #49607F">The Journey</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #3A423F">{{overview}}</p>
+</div>
+<div style="flex: 1 1 320px; background: #FFFFFF; border: 1px solid #E4DED2; border-top: 3px solid #CCA558; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #49607F">Highlights</div>
+<template data-for="{{highlights}}" data-as="h">
+<div style="display: flex; gap: 10px; font-size: 17px; line-height: 1.5">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#CCA558" stroke-width="2" aria-hidden="true" style="flex-shrink: 0; margin-top: 5px"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>
+<span>{{h}}</span>
+</div>
+</template>
+</div>
+</section>
+
+<template data-if="{{hasPhotos}}">
+<section aria-label="Photos" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 72px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<template data-for="{{photos}}" data-as="p">
+<div style="position: relative; height: 240px; background: #DCD6C9; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5B615E; overflow: hidden">
+<template data-if="{{p.src}}">
+<img src="{{p.src}}" alt="{{p.label}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+</template>
+<span style="position: relative">{{p.cap}}</span>
+</div>
+</template>
+</div>
+</section>
+</template>
+
+<section style="background: #F1ECE2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px">
+<div style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #49607F">Is This Trip for You?</div>
+<h2 style="margin: 0; font-size: 36px; font-weight: normal">What to expect</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<template data-for="{{fit}}" data-as="f">
+<div style="background: #FFFFFF; border: 1px solid #E4DED2; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 21px; font-weight: normal; padding-bottom: 10px; border-bottom: 2px solid #CCA558">{{f.title}}</h3>
+<span style="font-size: 16px; line-height: 1.65; color: #3A423F">{{f.body}}</span>
+</div>
+</template>
+</div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="font-size: 15px; color: #4A524F">Activity key:</span>
+<template data-for="{{levels}}" data-as="l">
+<span style="font-size: 14px; padding: 5px 12px; background: {{l.bg}}; color: {{l.fg}}">{{l.label}}</span>
+</template>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 999 1 520px; display: flex; flex-direction: column">
+<div style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #49607F; margin-bottom: 10px">Itinerary in Brief</div>
+<h2 style="margin: 0 0 20px; font-size: 36px; font-weight: normal">The journey at a glance</h2>
+<template data-for="{{days}}" data-as="d">
+<div style="display: flex; gap: 22px; padding: 14px 0; border-bottom: 1px solid #E4DED2; font-size: 17px; line-height: 1.5">
+<span style="flex: 0 0 92px; color: #284D6A">{{d.d}}</span>
+<span style="color: #3A423F">{{d.t}}</span>
+</div>
+</template>
+<p style="margin: 16px 0 0; font-size: 15px; font-style: italic; color: #4A524F">If the trip opens for booking, the full itinerary, booking details and travel resources will follow.</p>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #49607F">Route Map</div>
+<img src="images/maps/AlaskaBears.svg" alt="Route map of the trip" style="display: block; width: 100%; height: auto; border: 1px solid #E4DED2">
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E4DED2; border-bottom: 1px solid #E4DED2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px">
+<div style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #49607F">Stay and Price</div>
+<h2 style="margin: 0; font-size: 36px; font-weight: normal">Where you stay. What it costs.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="background: #FBF9F4; border: 1px solid #E4DED2; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 22px; font-weight: normal; color: #284D6A">{{stayTitle}}</h3>
+<span style="font-size: 16px; line-height: 1.65; color: #3A423F">{{stayBody}}</span>
+</div>
+<div style="background: #FBF9F4; border: 1px solid #E4DED2; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 22px; font-weight: normal; color: #284D6A">Price range<span style="color: #C43D22; font-weight: bold; margin-left: 3px" aria-hidden="true">*</span></h3>
+<template data-for="{{price}}" data-as="p">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid #E4DED2; font-size: 16px">
+<span style="color: #4A524F">{{p.k}}</span><span style="text-align: right">{{p.v}}</span>
+</div>
+</template>
+</div>
+<div style="background: #FBF9F4; border: 1px solid #E4DED2; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 22px; font-weight: normal; color: #284D6A">What's included</h3>
+<template data-for="{{included}}" data-as="i">
+<div style="display: flex; gap: 10px; font-size: 16px; line-height: 1.5"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#284D6A" stroke-width="2" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M3 8.5l3.2 3L13 4.5"></path></svg><span>{{i}}</span></div>
+</template>
+<span style="margin-top: 6px; font-size: 15px; color: #4A524F">Not included: {{excluded}}</span>
+</div>
+</div>
+<div style="margin-top: 24px; background: #1D3A51; color: #FBF9F4; border: 4px solid #C43D22; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<span style="display: inline-flex; align-items: center; gap: 8px; background: #C43D22; color: #FFFFFF; font-size: 13px; font-weight: bold; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>Please Note</span>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
+<span style="font-size: 23px; font-weight: bold; color: #FFFFFF"><span style="color: #FF7A66; font-size: 28px; margin-right: 6px" aria-hidden="true">*</span>This is the base trip cost.</span>
+<span style="font-size: 17px; line-height: 1.6; color: #E9E3D6">It does not include travel insurance, administrative fees, gratuities or other extras. Exact pricing comes if the trip opens for booking.</span>
+</div>
+</div>
+</div>
+</section>
+
+<template data-if="{{showModal}}">
+<div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(15, 34, 51, 0.62); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 40px 16px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-label="Express interest in {{name}}" style="position: relative; width: 100%; max-width: 640px; background: #FFFFFF; border-top: 4px solid #284D6A; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3)">
+<button type="button" onClick="{{closeInterest}}" aria-label="Close" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: none; border-radius: 50%; background: #F3EFE6; color: #284D6A; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button>
+<div style="padding: 36px 36px 8px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #49607F">Express Interest</span>
+<h2 style="margin: 0; padding-right: 48px; font-size: 32px; line-height: 1.15; font-weight: normal">{{name}}</h2>
+<span style="font-size: 16px; font-style: italic; color: #4A524F">{{subtitle}}</span>
+</div>
+<template data-if="{{showForm}}">
+<form onSubmit="{{submitInterest}}" style="padding: 18px 36px 36px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A423F">We're so glad you're interested. This does not reserve a spot. We'll follow up as details become available.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">First name *<input type="text" required autocomplete="given-name" style="min-height: 46px; padding: 0 14px; border: 1px solid #C9C2B4; background: #FBF9F4; font-family: inherit; font-size: 17px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Last name *<input type="text" required autocomplete="family-name" style="min-height: 46px; padding: 0 14px; border: 1px solid #C9C2B4; background: #FBF9F4; font-family: inherit; font-size: 17px"></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Email *<input type="email" required autocomplete="email" style="min-height: 46px; padding: 0 14px; border: 1px solid #C9C2B4; background: #FBF9F4; font-family: inherit; font-size: 17px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Phone *<input type="tel" required autocomplete="tel" placeholder="(000) 000-0000" style="min-height: 46px; padding: 0 14px; border: 1px solid #C9C2B4; background: #FBF9F4; font-family: inherit; font-size: 17px"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">How many travelers?<select style="min-height: 46px; padding: 0 12px; border: 1px solid #C9C2B4; background: #FBF9F4; font-family: inherit; font-size: 17px"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Questions, wishes, or ideas for this trip<textarea rows="4" style="padding: 12px 14px; border: 1px solid #C9C2B4; background: #FBF9F4; resize: vertical; font-family: inherit; font-size: 17px"></textarea></label>
+<button type="submit" class="tc-btn tc-gold" style="min-height: 50px; background: {{cta}}; color: #1D3A51; border: 1px solid {{cta}}; font-family: inherit; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer">Send My Interest</button>
+</form>
+</template>
+<template data-if="{{showThanks}}">
+<div style="padding: 18px 36px 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<h3 style="margin: 0; font-size: 26px; font-weight: normal; color: #284D6A">Thank you!</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A423F">We've noted your interest in {{name}}. A confirmation is on its way to your email. We'll be in touch as details become available.</p>
+<button type="button" onClick="{{closeInterest}}" class="tc-btn tc-ghost" style="margin-top: 6px; min-height: 46px; padding: 0 24px; border: 1px solid #284D6A; background: transparent; color: #284D6A; font-family: inherit; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer">Back to Trip</button>
+</div>
+</template>
+</div>
+</div>
+</template>
+
+</div>
+
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"cta":{"editor":"color","default":"#F2B33D","options":["#F2B33D","#CCA558","#E8893A"]},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false, sent: false }; }
+  renderVals() {
+    const ui = {
+      showModal: this.state.open,
+      showForm: this.state.open && !this.state.sent,
+      showThanks: this.state.open && this.state.sent,
+      openInterest: () => this.setState({ open: true, sent: false }),
+      closeInterest: () => this.setState({ open: false, sent: false }),
+      submitInterest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+    const ph = (n, s) => Array.from({ length: n }, () => s);
+    // Trip: Alaska Bear Camp (Natural Habitat Adventures). Same layout as index.html.
+    return {
+      ...ui,
+      cta: this.props.cta ?? '#F2B33D',
+      stage: "Now Gathering Interest",
+      interestBy: "[Date]",
+      stageNote: "This trip is not open for booking yet. Tell us you would like to go. If enough members are interested, we will plan it and let you know.",
+      name: "Alaska Bear Camp",
+      subtitle: "With Natural Habitat Adventures · July 2028 · Anchorage to Homer",
+      facts: [{"label": "Dates", "value": "July 2028"}, {"label": "Length", "value": "6 days, 5 nights"}, {"label": "Route", "value": "Anchorage to Homer"}, {"label": "Price Range", "value": "From $9,495 per person", "star": true}, {"label": "Group Size", "value": "Up to 14 guests"}, {"label": "Activity Level", "value": "2: Moderate"}, {"label": "Travel Style", "value": "Private wilderness camp"}],
+      overview: "Fly by bush plane to a private camp in Lake Clark National Park. Watch coastal brown bears feed, fish and raise their cubs. Guided walks bring you close with expert naturalists.",
+      highlights: ["Brown bears fishing and feeding", "Mothers and cubs in the meadows", "Bush plane flights past snowy volcanoes", "Guided walks with bear naturalists", "Puffins and seabirds near Homer"],
+      hasPhotos: false,
+      hero: {"src": "images/b6c61572c41a4ee29ae9099f0afd43bb.jpg", "alt": "Brown bear crossing a tidal flat below snowy Alaska peaks", "none": false},
+      photos: [],
+      fit: [{"title": "Pace and activity", "body": "Short walks with naturalist guides and time on viewing platforms."}, {"title": "Ideal for", "body": "Wildlife lovers and photographers who want a remote, small group experience."}, {"title": "Getting there", "body": "Fly into Anchorage. A bush plane from Homer takes you to camp. Airfare is extra."}, {"title": "Good to know", "body": "Wildlife sightings depend on weather and season. There is no airport at camp."}],
+      levels: [{"label": "1 Easy", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "2 Moderate", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "3 Active", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "4 Challenging", "bg": "#E8EEF3", "fg": "#1E2422"}],
+      days: [{"d": "Day 1", "t": "Drive from Anchorage to Homer and welcome dinner"}, {"d": "Day 2", "t": "Fly across Cook Inlet to bear camp"}, {"d": "Days 3 to 4", "t": "Full days with the bears"}, {"d": "Day 5", "t": "A last bear outing, then fly back to Homer"}, {"d": "Day 6", "t": "Morning in Homer, then home"}],
+      stayTitle: "Private bear camp",
+      stayBody: "Heated en suite cabins on 15 private acres inside Lake Clark National Park. Chef prepared meals with local seafood.",
+      price: [{"k": "Per person", "v": "From $9,495"}, {"k": "Solo travelers", "v": "To be confirmed"}, {"k": "Based on", "v": "Published starting price"}, {"k": "Airfare", "v": "Not included"}],
+      included: ["Bush plane flights to camp", "Cabin lodging", "Chef prepared meals", "Guided bear viewing"],
+      excluded: "airfare to Anchorage and gratuities"
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>
