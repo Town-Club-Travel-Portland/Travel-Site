@@ -34,6 +34,8 @@
     return v;
   }
   var RE = /\{\{([^}]+)\}\}/g;
+  /* No confirmation email is sent to members yet, so this sentence is hidden. */
+  var NO_CONFIRM = 'A confirmation is on its way to your email. ';
   function interp(str, scope) {
     return str.replace(RE, function (m, e) {
       var v = lookup(e, scope);
@@ -46,7 +48,7 @@
   function build(nodes, scope, out) {
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
-      if (n.nodeType === 3) { out.push({ text: interp(n.data, scope) }); continue; }
+      if (n.nodeType === 3) { out.push({ text: interp(n.data, scope).replace(NO_CONFIRM, '') }); continue; }
       if (n.nodeType !== 1) continue;
       if (n.localName === 'template' && n.hasAttribute('data-if')) {
         if (lookup(whole(n.getAttribute('data-if')) || 'false', scope)) build(n.content.childNodes, scope, out);
