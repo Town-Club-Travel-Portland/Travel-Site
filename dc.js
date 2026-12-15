@@ -88,6 +88,8 @@
       if (n.nodeType !== 1) continue;
       /* Phone numbers are not collected, so the phone field is left out. */
       if (n.localName === 'label' && /^\s*Phone/.test(n.textContent)) continue;
+      /* The opening intro line on the main page was removed. */
+      if (n.localName === 'p' && /^\s*The Town Club is developing this program/.test(n.textContent)) continue;
       if (n.localName === 'template' && n.hasAttribute('data-if')) {
         if (lookup(whole(n.getAttribute('data-if')) || 'false', scope)) build(n.content.childNodes, scope, out);
         continue;
