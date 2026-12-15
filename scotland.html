@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scottish Highland Fling</title>
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9F4;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#1E2422}
+a{color:#284D6A}a:hover{color:#49607F}
+.tc-btn{transition:background-color 300ms,color 300ms,filter 300ms,box-shadow 300ms}
+.tc-gold{font-weight:bold;box-shadow:0 2px 10px rgba(242,179,61,0.35)}.tc-gold:hover{filter:brightness(0.93);box-shadow:0 4px 16px rgba(242,179,61,0.5)}
+.tc-ghost:hover{background:#284D6A !important;color:#FBF9F4 !important}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script src="trip-template.js"></script>
+<script type="text/x-dc" data-dc-script data-props='{"cta":{"editor":"color","default":"#F2B33D","options":["#F2B33D","#CCA558","#E8893A"]},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false, sent: false }; }
+  renderVals() {
+    const ui = {
+      showModal: this.state.open,
+      showForm: this.state.open && !this.state.sent,
+      showThanks: this.state.open && this.state.sent,
+      openInterest: () => this.setState({ open: true, sent: false }),
+      closeInterest: () => this.setState({ open: false, sent: false }),
+      submitInterest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+    const ph = (n, s) => Array.from({ length: n }, () => s);
+    // Trip: Scottish Highland Fling (Globus). Shared layout in trip-template.js.
+    return {
+      ...ui,
+      cta: this.props.cta ?? '#F2B33D',
+      mapSrc: 'images/maps/Scotland.svg', mapLabel: 'Route Map', mapAlt: 'Route map of the trip',
+      stage: "Now Gathering Interest",
+      interestBy: "[Date]",
+      stageNote: "This trip is not open for booking yet. Tell us you would like to go. If enough members are interested, we will plan it and let you know.",
+      name: "Scottish Highland Fling",
+      subtitle: "With Globus · August 10 to 19, 2028 · Edinburgh to Glasgow",
+      facts: [{"label": "Dates", "value": "August 10 to 19, 2028"}, {"label": "Length", "value": "10 days, 9 nights"}, {"label": "Route", "value": "Edinburgh to Glasgow"}, {"label": "Price Range", "value": "From approx. $5,000 per person", "star": true}, {"label": "Group Size", "value": "Coach group, up to 45 guests"}, {"label": "Activity Level", "value": "2: Moderate"}, {"label": "Travel Style", "value": "Guided coach tour"}],
+      overview: "Loop through the Highlands from Edinburgh to Glasgow. Visit St Andrews, Culloden and Dunrobin Castle. Cross to the Orkney Islands and the Isle of Skye. See ancient Iona and the shores of Loch Lomond. August departures include the Royal Edinburgh Military Tattoo.",
+      highlights: ["The Royal Edinburgh Military Tattoo", "Edinburgh Castle and the Crown Jewels", "A day in the Orkney Islands", "The Isle of Skye and the ferry to Mallaig", "Iona Abbey and a whisky distillery visit"],
+      hasPhotos: false,
+      hero: {"src": "scotland-photo.jpg", "alt": "Green Highland valley with heather and yellow wildflowers below misty hills", "none": false},
+      photos: [],
+      fit: [{"title": "Pace and activity", "body": "Moderate. Some long days on the coach, with short walks at each stop."}, {"title": "Ideal for", "body": "First time visitors who want the whole of Scotland in one trip."}, {"title": "Getting there", "body": "Fly into Edinburgh and home from Glasgow."}, {"title": "Good to know", "body": "Highland weather changes fast, even in August. Bring layers."}],
+      levels: [{"label": "1 Easy", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "2 Moderate", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "3 Active", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "4 Challenging", "bg": "#E8EEF3", "fg": "#1E2422"}],
+      days: [{"d": "Day 1", "t": "Arrive in Edinburgh and welcome dinner"}, {"d": "Day 2", "t": "Edinburgh Castle and the Military Tattoo"}, {"d": "Day 3", "t": "St Andrews and Pitlochry to Inverness"}, {"d": "Day 4", "t": "Culloden and Dunrobin Castle to Thurso"}, {"d": "Day 5", "t": "The Orkney Islands"}, {"d": "Day 6", "t": "Durness and Ullapool to Gairloch"}, {"d": "Day 7", "t": "Isle of Skye and Fort William to Glencoe"}, {"d": "Day 8", "t": "Isle of Mull and Iona"}, {"d": "Day 9", "t": "Loch Lomond and the Kelpies to Glasgow"}, {"d": "Day 10", "t": "Depart Glasgow"}],
+      stayTitle: "Comfortable first class hotels",
+      stayBody: "Nights in Edinburgh, Inverness, Thurso, Gairloch, Glencoe and Glasgow, with two nights in several stops.",
+      price: [{"k": "Per person", "v": "From approx. $5,000"}, {"k": "Solo travelers", "v": "Single supplement applies"}, {"k": "Based on", "v": "Double occupancy"}, {"k": "Airfare", "v": "Not included"}],
+      included: ["9 breakfasts, 2 lunches and 7 dinners", "Professional Tour Director", "Ferries to Orkney, Skye, Mull and Iona", "Entry to Edinburgh Castle and the Tattoo", "A whisky distillery visit"],
+      excluded: "airfare, tips and optional excursions"
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>
