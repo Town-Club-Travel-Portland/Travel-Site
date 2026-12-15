@@ -34,8 +34,16 @@
     return v;
   }
   var RE = /\{\{([^}]+)\}\}/g;
-  /* No confirmation email is sent to members yet, so this sentence is hidden. */
-  var NO_CONFIRM = 'A confirmation is on its way to your email. ';
+  /* Wording updates applied as pages draw: [old text, new text]. */
+  var TEXT_FIXES = [
+    ['A confirmation is on its way to your email. ', ''],
+    ['to offer new, shared experiences', 'to offer exciting, shared experiences'],
+    ['Dates may shift, and nothing', 'Dates may shift slightly, and nothing']
+  ];
+  function fixText(t) {
+    for (var i = 0; i < TEXT_FIXES.length; i++) t = t.split(TEXT_FIXES[i][0]).join(TEXT_FIXES[i][1]);
+    return t;
+  }
   function interp(str, scope) {
     return str.replace(RE, function (m, e) {
       var v = lookup(e, scope);
@@ -48,8 +56,10 @@
   function build(nodes, scope, out) {
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
-      if (n.nodeType === 3) { out.push({ text: interp(n.data, scope).replace(NO_CONFIRM, '') }); continue; }
+      if (n.nodeType === 3) { out.push({ text: fixText(interp(n.data, scope)) }); continue; }
       if (n.nodeType !== 1) continue;
+      /* Phone numbers are not collected, so the phone field is left out. */
+      if (n.localName === 'label' && /^\s*Phone/.test(n.textContent)) continue;
       if (n.localName === 'template' && n.hasAttribute('data-if')) {
         if (lookup(whole(n.getAttribute('data-if')) || 'false', scope)) build(n.content.childNodes, scope, out);
         continue;
@@ -132,7 +142,11 @@
     patch(mount, build(tplRoot.content.childNodes, [vals], []));
   }
 
-  /* Form entries go to Netlify Forms as: trip, name, email, phone, details. */
+  /* Form entries go to Netlify Forms. Each answer gets its own field, so the
+     notification email reads clearly.
+     The forms are declared for Netlify in netlify-forms.html.
+     trip-interest: trip, name, email, travelers, preferences, comments
+     trip-suggestion: name, email, destination, styles, traveling, comments */
   function labelText(field) {
     var lab = field.closest('label');
     if (!lab) return field.name || '';
@@ -144,17 +158,19 @@
     var isSuggest = /trip idea/i.test(form.textContent);
     var dialog = form.closest('[role=dialog]');
     var h2 = dialog && dialog.querySelector('h2');
-    var data = { 'form-name': isSuggest ? 'suggest-a-trip' : 'express-interest', trip: '', name: '', email: '', phone: '', details: '' };
-    if (!isSuggest && h2) data.trip = h2.textContent.trim();
-    var first = '', last = '', details = [], groups = {};
+    var data = isSuggest
+      ? { 'form-name': 'trip-suggestion', name: '', email: '', destination: '', styles: '', traveling: '', comments: '' }
+      : { 'form-name': 'trip-interest', trip: h2 ? h2.textContent.trim() : '', name: '', email: '', travelers: '', preferences: '', comments: '' };
+    var first = '', last = '', prefs = [], groups = {};
     Array.prototype.forEach.call(form.elements, function (f) {
       if (!f.localName || f.type === 'submit' || f.type === 'button') return;
       var label = labelText(f);
       if (f.type === 'checkbox') {
         if (!f.checked) return;
         var fs = f.closest('fieldset'), lg = fs && fs.querySelector('legend');
-        var q = lg ? lg.childNodes[0].textContent.trim() : 'Choices';
-        (groups[q] = groups[q] || []).push(label);
+        var q = lg ? lg.textContent : '';
+        var k = /style/i.test(q) ? 'styles' : 'traveling';
+        (groups[k] = groups[k] || []).push(label);
         return;
       }
       var val = (f.value || '').trim();
@@ -162,12 +178,16 @@
       if (/^first name/i.test(label)) first = val;
       else if (/^last name/i.test(label)) last = val;
       else if (/^email/i.test(label)) data.email = val;
-      else if (/^phone/i.test(label)) data.phone = val;
-      else details.push(label + ' ' + val);
+      else if (/^phone/i.test(label)) return;
+      else if (isSuggest && /destination|trip idea/i.test(label)) data.destination = val;
+      else if (isSuggest) data.comments = val;
+      else if (/how many travelers/i.test(label)) data.travelers = val;
+      else if (/questions|wishes|ideas/i.test(label)) data.comments = val;
+      else prefs.push(label + ' ' + val);
     });
-    for (var g in groups) details.push(g + ' ' + groups[g].join(', '));
+    for (var g in groups) data[g] = groups[g].join(', ');
+    if (!isSuggest) data.preferences = prefs.join('\n');
     data.name = (first + ' ' + last).trim();
-    data.details = details.join('\n');
     var body = Object.keys(data).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&');
     try {
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
