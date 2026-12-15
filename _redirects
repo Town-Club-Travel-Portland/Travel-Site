@@ -1,3 +1,11 @@
 # Netlify rewrites. These photos live at the top level instead of in images/.
 /images/b57877b57f852e485d7129b4eda329b0.jpg  /b57877b57f852e485d7129b4eda329b0.jpg  200
 /images/83375a43f131a7c560be456e1f707deb.jpg  /Polar%20Bears.jpg  200!
+# These route maps live at the top level instead of in images/maps/.
+/images/maps/Iceland.svg  /Iceland.svg  200!
+/images/maps/Tahiti.svg  /Tahiti.svg  200!
+/images/maps/CentralEurope.svg  /CentralEurope.svg  200!
+/images/maps/HolidayMarkets.svg  /HolidayMarkets.svg  200!
+/images/maps/RockiesRail.svg  /RockiesRail.svg  200!
+/images/maps/RovosRail.svg  /RovosRail.svg  200!
+/images/maps/Scotland.svg  /Scotland.svg  200!
