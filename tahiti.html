@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French Polynesia: Raiatea and Bora Bora</title>
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9F4;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#1E2422}
+a{color:#284D6A}a:hover{color:#49607F}
+.tc-btn{transition:background-color 300ms,color 300ms,filter 300ms,box-shadow 300ms}
+.tc-gold{font-weight:bold;box-shadow:0 2px 10px rgba(242,179,61,0.35)}.tc-gold:hover{filter:brightness(0.93);box-shadow:0 4px 16px rgba(242,179,61,0.5)}
+.tc-ghost:hover{background:#284D6A !important;color:#FBF9F4 !important}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script src="trip-template.js"></script>
+<script type="text/x-dc" data-dc-script data-props='{"cta":{"editor":"color","default":"#F2B33D","options":["#F2B33D","#CCA558","#E8893A"]},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false, sent: false }; }
+  renderVals() {
+    const ui = {
+      showModal: this.state.open,
+      showForm: this.state.open && !this.state.sent,
+      showThanks: this.state.open && this.state.sent,
+      openInterest: () => this.setState({ open: true, sent: false }),
+      closeInterest: () => this.setState({ open: false, sent: false }),
+      submitInterest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+    const ph = (n, s) => Array.from({ length: n }, () => s);
+    // Trip: French Polynesia: Raiatea and Bora Bora (Silversea). Shared layout in trip-template.js.
+    return {
+      ...ui,
+      cta: this.props.cta ?? '#F2B33D',
+      mapSrc: 'images/maps/Tahiti.svg', mapLabel: 'Route Map', mapAlt: 'Route map of the trip',
+      stage: "Now Gathering Interest",
+      interestBy: "[Date]",
+      stageNote: "This trip is not open for booking yet. Tell us you would like to go. If enough members are interested, we will plan it and let you know.",
+      name: "French Polynesia: Raiatea and Bora Bora",
+      subtitle: "With Silversea aboard Silver Whisper · November 19 to 26, 2028 · Papeete round trip",
+      facts: [{"label": "Dates", "value": "November 19 to 26, 2028"}, {"label": "Length", "value": "8 days, 7 nights"}, {"label": "Route", "value": "Papeete round trip"}, {"label": "Price Range", "value": "From approx. $3,500 per person", "star": true}, {"label": "Group Size", "value": "Ship of 388 guests"}, {"label": "Activity Level", "value": "1: Easy"}, {"label": "Travel Style", "value": "Luxury small ship cruise"}],
+      overview: "Sail the Society Islands on the all inclusive Silver Whisper. Call at Moorea, Taha'a, Raiatea and Huahine. End with two days in Bora Bora. Swim in turquoise lagoons and snorkel with turtles and rays.",
+      highlights: ["Two days in Bora Bora", "Vanilla scented Taha'a", "Sacred Raiatea", "Moorea's dramatic peaks", "Lagoons for swimming and snorkeling"],
+      hasPhotos: false,
+      hero: {"src": "tahiti-photo.jpg", "alt": "Bora Bora's green peak above a deep blue lagoon and coral reef", "none": false},
+      photos: [],
+      fit: [{"title": "Pace and activity", "body": "Easy. Choose a relaxed beach day or a snorkel or hike."}, {"title": "Ideal for", "body": "Couples and friends who want island beauty in comfort."}, {"title": "Getting there", "body": "Fly into Papeete, Tahiti. The cruise starts and ends there."}, {"title": "Good to know", "body": "November is warm, with some passing showers."}],
+      levels: [{"label": "1 Easy", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "2 Moderate", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "3 Active", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "4 Challenging", "bg": "#E8EEF3", "fg": "#1E2422"}],
+      days: [{"d": "Day 1", "t": "Board in Papeete"}, {"d": "Day 2", "t": "Moorea"}, {"d": "Day 3", "t": "Taha'a"}, {"d": "Day 4", "t": "Raiatea"}, {"d": "Day 5", "t": "Huahine"}, {"d": "Days 6 to 7", "t": "Bora Bora"}, {"d": "Day 8", "t": "Disembark in Papeete"}],
+      stayTitle: "Silver Whisper",
+      stayBody: "An elegant 388 guest ship. Every suite faces the sea, and most have a veranda.",
+      price: [{"k": "Per person", "v": "From approx. $3,500"}, {"k": "Fare type", "v": "All inclusive"}, {"k": "Refundable fare", "v": "Available"}, {"k": "Airfare", "v": "Not included"}],
+      included: ["All meals and fine dining", "Premium drinks", "Gratuities", "Wi-Fi", "Spa and fitness access"],
+      excluded: "airfare, shore excursions and spa treatments"
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>

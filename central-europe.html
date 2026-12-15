@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wonders of Budapest, Vienna and Prague</title>
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9F4;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#1E2422}
+a{color:#284D6A}a:hover{color:#49607F}
+.tc-btn{transition:background-color 300ms,color 300ms,filter 300ms,box-shadow 300ms}
+.tc-gold{font-weight:bold;box-shadow:0 2px 10px rgba(242,179,61,0.35)}.tc-gold:hover{filter:brightness(0.93);box-shadow:0 4px 16px rgba(242,179,61,0.5)}
+.tc-ghost:hover{background:#284D6A !important;color:#FBF9F4 !important}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script src="trip-template.js"></script>
+<script type="text/x-dc" data-dc-script data-props='{"cta":{"editor":"color","default":"#F2B33D","options":["#F2B33D","#CCA558","#E8893A"]},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false, sent: false }; }
+  renderVals() {
+    const ui = {
+      showModal: this.state.open,
+      showForm: this.state.open && !this.state.sent,
+      showThanks: this.state.open && this.state.sent,
+      openInterest: () => this.setState({ open: true, sent: false }),
+      closeInterest: () => this.setState({ open: false, sent: false }),
+      submitInterest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+    const ph = (n, s) => Array.from({ length: n }, () => s);
+    // Trip: Wonders of Budapest, Vienna and Prague (Abercrombie & Kent). Shared layout in trip-template.js.
+    return {
+      ...ui,
+      cta: this.props.cta ?? '#F2B33D',
+      mapSrc: 'images/maps/CentralEurope.svg', mapLabel: 'Route Map', mapAlt: 'Route map of the trip',
+      stage: "Now Gathering Interest",
+      interestBy: "[Date]",
+      stageNote: "This trip is not open for booking yet. Tell us you would like to go. If enough members are interested, we will plan it and let you know.",
+      name: "Wonders of Budapest, Vienna and Prague",
+      subtitle: "With Abercrombie & Kent · June 7 to 16, 2028 · Budapest to Prague",
+      facts: [{"label": "Dates", "value": "June 7 to 16, 2028"}, {"label": "Length", "value": "10 days, 9 nights"}, {"label": "Route", "value": "Budapest to Prague"}, {"label": "Price Range", "value": "From approx. $11,000 per person", "star": true}, {"label": "Group Size", "value": "Up to 18 guests"}, {"label": "Activity Level", "value": "1 to 2: Easy to Moderate"}, {"label": "Travel Style", "value": "Small group land journey"}],
+      overview: "Discover three grand capitals of Central Europe. Explore Budapest from both banks of the Danube. Take in Vienna's palaces, art and music. End in Prague, with a winery stop in Moravia on the way. Local experts lead every visit.",
+      highlights: ["A private evening cruise on the Danube in Budapest", "A concert at the Mozarthaus in Vienna", "Klimt's The Kiss at the Belvedere", "Wine tasting at a family winery in Moravia", "A private visit to Prague's Strahov Monastery library"],
+      hasPhotos: false,
+      hero: {"src": "vienna-photo.jpg", "alt": "Belvedere gardens in Vienna with St. Stephen's Cathedral beyond", "none": false},
+      photos: [],
+      fit: [{"title": "Pace and activity", "body": "Easy to moderate. Walking tours on cobblestone streets, with free afternoons."}, {"title": "Ideal for", "body": "Lovers of history, art, music and fine hotels."}, {"title": "Getting there", "body": "Fly into Budapest and home from Prague."}, {"title": "Good to know", "body": "A Warsaw and Krakow extension can be added before the trip."}],
+      levels: [{"label": "1 Easy", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "2 Moderate", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "3 Active", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "4 Challenging", "bg": "#E8EEF3", "fg": "#1E2422"}],
+      days: [{"d": "Day 1", "t": "Arrive in Budapest and welcome dinner"}, {"d": "Day 2", "t": "Buda: Matthias Church, Fisherman's Bastion and a cooking class"}, {"d": "Day 3", "t": "Pest: Parliament, the market hall and a Danube night cruise"}, {"d": "Day 4", "t": "Bratislava, then by catamaran to Vienna"}, {"d": "Day 5", "t": "Hofburg, Schönbrunn and a Mozarthaus concert"}, {"d": "Day 6", "t": "The Belvedere and a free afternoon"}, {"d": "Day 7", "t": "Moravian winery, then on to Prague"}, {"d": "Day 8", "t": "Strahov library, Prague Castle and Charles Bridge"}, {"d": "Day 9", "t": "The Jewish Quarter and farewell dinner"}, {"d": "Day 10", "t": "Depart Prague"}],
+      stayTitle: "Three landmark hotels",
+      stayBody: "Four Seasons Gresham Palace in Budapest, Anantara Palais Hansen in Vienna and Mandarin Oriental in Prague.",
+      price: [{"k": "Per person", "v": "From approx. $11,000"}, {"k": "Solo travelers", "v": "Supplement from approx. $2,650"}, {"k": "Based on", "v": "Double occupancy"}, {"k": "Airfare", "v": "Not included"}],
+      included: ["Nine nights in luxury hotels", "Most meals, including welcome and farewell dinners", "Resident Tour Director and local guides", "Private transfers", "All sightseeing and entry fees"],
+      excluded: "airfare and some meals on your own"
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>

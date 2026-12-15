@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iceland Adventure</title>
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9F4;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#1E2422}
+a{color:#284D6A}a:hover{color:#49607F}
+.tc-btn{transition:background-color 300ms,color 300ms,filter 300ms,box-shadow 300ms}
+.tc-gold{font-weight:bold;box-shadow:0 2px 10px rgba(242,179,61,0.35)}.tc-gold:hover{filter:brightness(0.93);box-shadow:0 4px 16px rgba(242,179,61,0.5)}
+.tc-ghost:hover{background:#284D6A !important;color:#FBF9F4 !important}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script src="trip-template.js"></script>
+<script type="text/x-dc" data-dc-script data-props='{"cta":{"editor":"color","default":"#F2B33D","options":["#F2B33D","#CCA558","#E8893A"]},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false, sent: false }; }
+  renderVals() {
+    const ui = {
+      showModal: this.state.open,
+      showForm: this.state.open && !this.state.sent,
+      showThanks: this.state.open && this.state.sent,
+      openInterest: () => this.setState({ open: true, sent: false }),
+      closeInterest: () => this.setState({ open: false, sent: false }),
+      submitInterest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+    const ph = (n, s) => Array.from({ length: n }, () => s);
+    // Trip: Iceland Adventure (Classic Journeys). Shared layout in trip-template.js.
+    return {
+      ...ui,
+      cta: this.props.cta ?? '#F2B33D',
+      mapSrc: 'images/maps/Iceland.svg', mapLabel: 'Route Map', mapAlt: 'Route map of the trip',
+      stage: "Now Gathering Interest",
+      interestBy: "[Date]",
+      stageNote: "This trip is not open for booking yet. Tell us you would like to go. If enough members are interested, we will plan it and let you know.",
+      name: "Iceland Adventure",
+      subtitle: "With Classic Journeys · July 25 to 30, 2027 · Reykjavik round trip",
+      facts: [{"label": "Dates", "value": "July 25 to 30, 2027"}, {"label": "Length", "value": "6 days, 5 nights"}, {"label": "Route", "value": "Reykjavik round trip"}, {"label": "Price Range", "value": "From $8,500 per person", "star": true}, {"label": "Group Size", "value": "Up to 15 guests"}, {"label": "Activity Level", "value": "2: Moderate"}, {"label": "Travel Style", "value": "Small group walking tour"}],
+      overview: "Explore Iceland's south coast under the midnight sun. Walk to thundering waterfalls and black sand beaches. Step onto a glacier with an expert guide. See icebergs drift in the Glacier Lagoon. Nights are spent in boutique country hotels.",
+      highlights: ["Thingvellir and the Golden Circle", "Waterfalls and black sand beaches", "A guided walk on a glacier", "Icebergs at Jökulsárlón Glacier Lagoon", "Long summer days with near endless light"],
+      hasPhotos: false,
+      hero: {"src": "iceland-photo.jpg", "alt": "A wide horseshoe waterfall pouring into a turquoise river in Iceland", "none": false},
+      photos: [],
+      fit: [{"title": "Pace and activity", "body": "Moderate. Walks of 2 to 7 miles a day on mostly level paths."}, {"title": "Ideal for", "body": "Active travelers who love nature and the outdoors."}, {"title": "Getting there", "body": "Fly into Reykjavik. The tour starts and ends at the hotel."}, {"title": "Good to know", "body": "Pack layers and rain gear. July weather changes quickly."}],
+      levels: [{"label": "1 Easy", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "2 Moderate", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "3 Active", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "4 Challenging", "bg": "#E8EEF3", "fg": "#1E2422"}],
+      days: [{"d": "Day 1", "t": "Meet in Reykjavik"}, {"d": "Day 2", "t": "Thingvellir and the Golden Circle"}, {"d": "Day 3", "t": "South coast waterfalls and Vik"}, {"d": "Day 4", "t": "Glacier walk and Jökulsárlón"}, {"d": "Day 5", "t": "Back along the coast"}, {"d": "Day 6", "t": "Depart Reykjavik"}],
+      stayTitle: "Boutique country hotels",
+      stayBody: "Stays may include Hotel Rangá, Skálakot Manor and Hotel Jökulsárlón, plus a night in Reykjavik.",
+      price: [{"k": "Per person", "v": "From $8,500"}, {"k": "Solo travelers", "v": "10% to 15% supplement"}, {"k": "Deposit", "v": "$500 per person"}, {"k": "Airfare", "v": "Not included"}],
+      included: ["All breakfasts, 4 lunches and 3 dinners", "Boutique hotels", "Local guides", "Glacier gear and entry fees", "Most gratuities and baggage transfers"],
+      excluded: "airfare, tour leader tips and meals on your own"
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>
