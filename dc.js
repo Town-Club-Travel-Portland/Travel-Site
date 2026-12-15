@@ -45,7 +45,7 @@
     for (var i = 0; i < TEXT_FIXES.length; i++) t = t.split(TEXT_FIXES[i][0]).join(TEXT_FIXES[i][1]);
     return t;
   }
-  /* Trip data updates for the main page, applied to its script before it runs: [old text, new text]. */
+  /* Trip data updates, applied to each page's script before it runs: [old text, new text]. */
   var SRC_FIXES = [
     [
     "\n      { id: 'r1', page: 'rovos-rail.html', name: 'Rovos Rail: Southern Africa by Luxury Train', by: 'With Rovos Rail', dates: 'November 2028', photo: 'images/999cf47ac7280e2cd87874a297ee5117.jpg', photoAlt: 'A Rovos Rail carriage beside a lily pond and fountain' },",
@@ -66,10 +66,201 @@
     [
     "A discounted member rate on rooms",
     "Discounted rooms and rounds of golf"
+    ],
+    [
+    "      { id: 't3',",
+    "      { id: 'ic1', page: 'iceland.html', name: 'Iceland Adventure', by: 'With Classic Journeys', dates: 'July 25 to 30, 2027', photo: 'iceland-photo.jpg', photoAlt: 'A wide horseshoe waterfall pouring into a turquoise river in Iceland' },\n      { id: 't3',"
+    ],
+    [
+    "      { id: 't3', stage: 'interest', page: 'finger-lakes.html', name: 'New York\\'s Finger Lakes Bike Tour', by: 'With Backroads', dates: 'September 20, 2027', photo: 'images/317f27e818e6acb4fb63f51a1e5cede9.jpg', photoAlt: 'Waterfall in a Finger Lakes gorge' },",
+    "      { id: 't3', stage: 'interest', page: 'finger-lakes.html', name: 'New York\\'s Finger Lakes Bike Tour', by: 'With Backroads', dates: 'September 20 to 24, 2027', photo: 'images/317f27e818e6acb4fb63f51a1e5cede9.jpg', photoAlt: 'Waterfall in a Finger Lakes gorge' },"
+    ],
+    [
+    "      { id: 't4', page: 'peru.html', stage: 'interest', name: 'Peru: Machu Picchu & the Sacred Valley', by: 'With Abercrombie & Kent', dates: 'October 22, 2027', photo: 'images/e4601b6ea06af2ec7b8c0910e04efab5.jpg', photoAlt: 'Machu Picchu at sunrise with Huayna Picchu behind' },",
+    "      { id: 't4', page: 'peru.html', stage: 'interest', name: 'Peru: Machu Picchu & the Sacred Valley', by: 'With Abercrombie & Kent', dates: 'October 22 to 29, 2027', photo: 'images/e4601b6ea06af2ec7b8c0910e04efab5.jpg', photoAlt: 'Machu Picchu at sunrise with Huayna Picchu behind' },"
+    ],
+    [
+    "      { id: 't5', page: 'polar-bears.html', name: 'Polar Bears: Tundra Lodge & Town Adventure', by: 'With Natural Habitat Adventures', dates: 'November 2027', photo: 'images/83375a43f131a7c560be456e1f707deb.jpg', photoAlt: 'A polar bear mother and two cubs walking across the snow' },",
+    "      { id: 't5', page: 'polar-bears.html', name: 'Polar Bears: Tundra Lodge & Town Adventure', by: 'With Natural Habitat Adventures', dates: 'November 14 to 20, 2027', photo: 'images/83375a43f131a7c560be456e1f707deb.jpg', photoAlt: 'A polar bear mother and two cubs walking across the snow' },"
+    ],
+    [
+    "      { id: 'u1', page: 'holiday-markets.html', name: 'European Holiday Markets River Cruise', by: 'With Uniworld \\u00b7 Nuremberg to Vienna', dates: 'December 2027', photo: 'images/7c9275e36ea87a8c1c896f2585650767.jpg', photoAlt: 'Vienna Christmas market glowing in front of City Hall at dusk' },",
+    "      { id: 'u1', page: 'holiday-markets.html', name: 'A Merry Danube Christmas', by: 'With Riverside \\u00b7 Vienna round trip', dates: 'December 8 to 15, 2027', photo: 'images/7c9275e36ea87a8c1c896f2585650767.jpg', photoAlt: 'Vienna Christmas market glowing in front of City Hall at dusk' },"
+    ],
+    [
+    "      { id: 't6', page: 'monarchs.html', name: 'Monarch Butterfly Migration', by: 'With Natural Habitat Adventures', dates: 'January 2028', photo: 'images/3a3919a541c6d83636c4b6374c36dae9.jpg', photoAlt: 'Monarch butterflies resting on purple flowers' },",
+    "      { id: 't6', page: 'monarchs.html', name: 'Monarch Butterfly Migration', by: 'With Natural Habitat Adventures', dates: 'January 9 to 14, 2028', photo: 'images/3a3919a541c6d83636c4b6374c36dae9.jpg', photoAlt: 'Monarch butterflies resting on purple flowers' },"
+    ],
+    [
+    "      { id: 't8', page: 'galapagos.html', name: 'Galápagos Cruise', by: 'With Aqua Expeditions', dates: 'April 2028', photo: 'images/a1bade75bdc3b3de4d75505209043b1a.jpg', photoAlt: 'Expedition yacht cruising past Pinnacle Rock in the Galápagos' },",
+    "      { id: 't8', page: 'galapagos.html', name: 'Galápagos Cruise', by: 'With Aqua Expeditions', dates: 'April 14 to 21, 2028', photo: 'images/a1bade75bdc3b3de4d75505209043b1a.jpg', photoAlt: 'Expedition yacht cruising past Pinnacle Rock in the Galápagos' },"
+    ],
+    [
+    "      { id: 't1',",
+    "      { id: 'ce1', page: 'central-europe.html', name: 'Wonders of Budapest, Vienna and Prague', by: 'With Abercrombie & Kent', dates: 'June 7 to 16, 2028', photo: 'vienna-photo.jpg', photoAlt: 'Belvedere gardens in Vienna with St. Stephen\\'s Cathedral beyond' },\n      { id: 't1',"
+    ],
+    [
+    "      { id: 't1', page: 'alaska-bears.html', stage: 'interest', name: 'Alaska Bear Camp', by: 'With Natural Habitat Adventures', dates: 'July 2028', photo: 'images/b6c61572c41a4ee29ae9099f0afd43bb.jpg', photoAlt: 'Brown bear crossing a tidal flat below snowy Alaska peaks' },",
+    "      { id: 't1', page: 'alaska-bears.html', stage: 'interest', name: 'Alaska Bear Camp', by: 'With Natural Habitat Adventures', dates: 'July 15 to 20, 2028', photo: 'images/b6c61572c41a4ee29ae9099f0afd43bb.jpg', photoAlt: 'Brown bear crossing a tidal flat below snowy Alaska peaks' },"
+    ],
+    [
+    "      { id: 't2', page: 'great-lakes.html', stage: 'interest', name: 'A Voyage Along the Great Lakes', by: 'With Ponant and Smithsonian Journeys', dates: 'August 2028', photo: 'images/93b0d66b86bda29fbf19164d2c1894ea.jpg', photoAlt: 'Ponant expedition ship at sea' },",
+    "      { id: 't2', page: 'great-lakes.html', stage: 'interest', name: 'A Voyage Along the Great Lakes', by: 'With Ponant and Smithsonian Journeys', dates: 'August 26 to September 3, 2028', photo: 'images/93b0d66b86bda29fbf19164d2c1894ea.jpg', photoAlt: 'Ponant expedition ship at sea' },"
+    ],
+    [
+    "      { id: 'm1',",
+    "      { id: 'fp1', page: 'tahiti.html', name: 'French Polynesia: Raiatea and Bora Bora', by: 'With Silversea aboard Silver Whisper', dates: 'November 19 to 26, 2028', photo: 'tahiti-photo.jpg', photoAlt: 'Bora Bora peak above a deep blue lagoon and coral reef' },\n      { id: 'm1',"
+    ],
+    [
+    "      { id: 'm1', page: 'mekong.html', name: 'Mekong River Cruise: Vietnam and Cambodia', by: 'With Aqua Expeditions aboard Aqua Mekong', dates: 'December 2028', photo: 'images/768678c3b7cf4a7de7c3c0658f9dfc25.jpg', photoAlt: 'Aqua Mekong glowing on the river under a violet sunset sky' },",
+    "      { id: 'm1', page: 'mekong.html', name: 'Mekong River Cruise: Vietnam and Cambodia', by: 'With Aqua Expeditions aboard Aqua Mekong', dates: 'December 8 to 15, 2028', photo: 'images/768678c3b7cf4a7de7c3c0658f9dfc25.jpg', photoAlt: 'Aqua Mekong glowing on the river under a violet sunset sky' },"
+    ],
+    [
+    "'With Backroads · September 2027 · Rochester, New York, roun",
+    "'With Backroads · September 20 to 24, 2027 · Rochester, New York, roun"
+    ],
+    [
+    "Abercrombie & Kent · October 2027 · Lima round trip\",",
+    "Abercrombie & Kent · October 22 to 29, 2027 · Lima round trip\","
+    ],
+    [
+    " \"Dates\", \"value\": \"October 22, 2027\"}, {\"label\": \"Length\", ",
+    " \"Dates\", \"value\": \"October 22 to 29, 2027\"}, {\"label\": \"Length\", "
+    ],
+    [
+    "Habitat Adventures · November 2027 · Winnipeg round trip\",",
+    "Habitat Adventures · November 14 to 20, 2027 · Winnipeg round trip\","
+    ],
+    [
+    ": \"Dates\", \"value\": \"November 2027\"}, {\"label\": \"Length\", \"v",
+    ": \"Dates\", \"value\": \"November 14 to 20, 2027\"}, {\"label\": \"Length\", \"v"
+    ],
+    [
+    " Habitat Adventures · January 2028 · Mexico City round trip\"",
+    " Habitat Adventures · January 9 to 14, 2028 · Mexico City round trip\""
+    ],
+    [
+    "\": \"Dates\", \"value\": \"January 2028\"}, {\"label\": \"Length\", \"v",
+    "\": \"Dates\", \"value\": \"January 9 to 14, 2028\"}, {\"label\": \"Length\", \"v"
+    ],
+    [
+    "With Aqua Expeditions · April 2028 · Baltra, Galápagos\",",
+    "With Aqua Expeditions · April 14 to 21, 2028 · Baltra, Galápagos\","
+    ],
+    [
+    "el\": \"Dates\", \"value\": \"April 2028\"}, {\"label\": \"Length\", \"value\": \"7 or 14 nights\"}, {\"label\": \"Route\", ",
+    "el\": \"Dates\", \"value\": \"April 14 to 21, 2028\"}, {\"label\": \"Length\", \"value\": \"8 days, 7 nights\"}, {\"label\": \"Route\", "
+    ],
+    [
+    "ral Habitat Adventures · July 2028 · Anchorage to Homer\",",
+    "ral Habitat Adventures · July 15 to 20, 2028 · Anchorage to Homer\","
+    ],
+    [
+    "bel\": \"Dates\", \"value\": \"July 2028\"}, {\"label\": \"Length\", \"v",
+    "bel\": \"Dates\", \"value\": \"July 15 to 20, 2028\"}, {\"label\": \"Length\", \"v"
+    ],
+    [
+    "mithsonian Journeys · August 2028 · Milwaukee to Toronto\",",
+    "mithsonian Journeys · August 26 to September 3, 2028 · Milwaukee to Toronto\","
+    ],
+    [
+    "\": \"Dates\", \"value\": \"August 2028\"}, {\"label\": \"Length\", \"va",
+    "\": \"Dates\", \"value\": \"August 26 to September 3, 2028\"}, {\"label\": \"Length\", \"va"
+    ],
+    [
+    "h Aqua Expeditions · December 2028 · Ho Chi Minh City, Phnom Penh or Siem Reap\",",
+    "h Aqua Expeditions · December 8 to 15, 2028 · Ho Chi Minh City to Phnom Penh\","
+    ],
+    [
+    ": \"Dates\", \"value\": \"December 2028\"}, {\"label\": \"Length\", \"value\": \"3 to 7 nights\"}, {\"label\": \"Route\", \"value\": \"Vietnam and Cambodia\"}, {\"label\": \"Price Range\", \"",
+    ": \"Dates\", \"value\": \"December 8 to 15, 2028\"}, {\"label\": \"Length\", \"value\": \"8 days, 7 nights\"}, {\"label\": \"Route\", \"value\": \"Ho Chi Minh City to Phnom Penh\"}, {\"label\": \"Price Range\", \""
+    ],
+    [
+    "e\": \"Getting there\", \"body\": \"Start and end in Ho Chi Minh City, Phnom Penh or Siem Reap.\"}, {\"title\": \"Good to know\",",
+    "e\": \"Getting there\", \"body\": \"Fly into Ho Chi Minh City and home from Phnom Penh.\"}, {\"title\": \"Good to know\","
+    ],
+    [
+    "      days: [{\"d\": \"Itinerary\", \"t\": \"A day by day plan will follow once the cruise length is chosen\"}],",
+    "      days: [{\"d\": \"Day 1\", \"t\": \"Board in Ho Chi Minh City\"}, {\"d\": \"Day 2\", \"t\": \"Sa Dec and the Mekong Delta\"}, {\"d\": \"Days 3 to 4\", \"t\": \"Chau Doc and the Cambodian border\"}, {\"d\": \"Day 5\", \"t\": \"Phnom Penh\"}, {\"d\": \"Day 6\", \"t\": \"Kampong Chhnang\"}, {\"d\": \"Day 7\", \"t\": \"Kampong Tralach\"}, {\"d\": \"Day 8\", \"t\": \"Disembark in Phnom Penh\"}],"
+    ],
+    [
+    "Dates\", \"value\": \"October 2028\"}, {\"label\": \"Length\", \"value",
+    "Dates\", \"value\": \"October 2028, exact dates to follow\"}, {\"label\": \"Length\", \"value"
+    ],
+    [
+    "\": \"Dates\", \"value\": \"May 2028\"}, {\"label\": \"Length\", \"value",
+    "\": \"Dates\", \"value\": \"May 2028, exact dates to follow\"}, {\"label\": \"Length\", \"value"
+    ],
+    [
+    ": \"Dates\", \"value\": \"June 2028\"}, {\"label\": \"Length\", \"value",
+    ": \"Dates\", \"value\": \"June 2028, exact dates to follow\"}, {\"label\": \"Length\", \"value"
+    ],
+    [
+    "      facts: [{\"label\": \"Dates\", \"value\": \"February 2028\"}, {\"label\": \"Length\", \"value\": \"8 days, 7 nights\"}, {\"labe",
+    "      facts: [{\"label\": \"Dates\", \"value\": \"February 2028, exact dates to follow\"}, {\"label\": \"Length\", \"value\": \"8 days, 7 nights\"}, {\"labe"
+    ],
+    [
+    "      name: \"European Holiday Markets River Cruise\",",
+    "      name: \"A Merry Danube Christmas\","
+    ],
+    [
+    "      subtitle: \"With Uniworld · December 2027 · Nuremberg to Vienna\",",
+    "      subtitle: \"With Riverside aboard Riverside Mozart · December 8 to 15, 2027 · Vienna round trip\","
+    ],
+    [
+    ": \"Dates\", \"value\": \"December 2027\"}, {\"label\": \"Length\", \"value\": \"8 days, 7 nights\"}, {\"label\": \"Route\", \"value\": \"Nuremberg to Vienna\"}, {\"label\": \"Price Range\", \"value\": \"From $4,549 per person\", \"star\": true}, {\"label\": \"Group Size\", \"value\": \"Uniworld river ship\"}, {\"label\": \"Activity Level\"",
+    ": \"Dates\", \"value\": \"December 8 to 15, 2027\"}, {\"label\": \"Length\", \"value\": \"8 days, 7 nights\"}, {\"label\": \"Route\", \"value\": \"Vienna round trip\"}, {\"label\": \"Price Range\", \"value\": \"From approx. $5,050 per person\", \"star\": true}, {\"label\": \"Group Size\", \"value\": \"Ship of up to 162 guests\"}, {\"label\": \"Activity Level\""
+    ],
+    [
+    "iew: \"A festive Danube cruise through Germany and Austria. Call at Christmas markets, historic towns and the Wachau Valley. Sip mulled wine and shop for handmade gifts along the way.\",",
+    "iew: \"A festive Danube cruise from Vienna aboard Riverside Mozart, one of Europe's most spacious river ships. Visit Christmas markets in Austria and Germany. Sip mulled wine, shop for handmade gifts and return to Vienna's 17 markets.\","
+    ],
+    [
+    "      highlights: [\"Nuremberg's famous Christmas market\", \"Regensburg and its castle market\", \"Passau, Linz and the Wachau Valley\", \"A guided Taste of Christmas program\", \"Vienna's markets and the Belvedere\"],",
+    "      highlights: [\"Two days in Vienna and its Christmas markets\", \"Melk Abbey above the Danube\", \"Linz and Passau markets\", \"Krems in the Wachau Valley\", \"All suite ship with butler service\"],"
+    ],
+    [
+    "etting there\", \"body\": \"Fly into Nuremberg and home from Vienna. Flights and transfers are extra.\"}, {\"title\": \"Goo",
+    "etting there\", \"body\": \"Fly in and out of Vienna. Flights are extra.\"}, {\"title\": \"Goo"
+    ],
+    [
+    "      days: [{\"d\": \"Day 1\", \"t\": \"Embark in Nuremberg\"}, {\"d\": \"Day 2\", \"t\": \"Nuremberg's Old Town and Christmas market\"}, {\"d\": \"Day 3\", \"t\": \"Regensburg by day and the castle market by night\"}, {\"d\": \"Day 4\", \"t\": \"The Bavarian Forest, then Passau\"}, {\"d\": \"Day 5\", \"t\": \"Linz and its two markets\"}, {\"d\": \"Day 6\", \"t\": \"The Wachau Valley and Dürnstein\"}, {\"d\": \"Day 7\", \"t\": \"Vienna and a farewell dinner\"}, {\"d\": \"Day 8\", \"t\": \"Disem",
+    "      days: [{\"d\": \"Days 1 to 2\", \"t\": \"Board in Vienna and visit its Christmas markets\"}, {\"d\": \"Day 3\", \"t\": \"Melk and its abbey\"}, {\"d\": \"Day 4\", \"t\": \"Mauthausen and Linz\"}, {\"d\": \"Day 5\", \"t\": \"Passau, Germany\"}, {\"d\": \"Day 6\", \"t\": \"Linz\"}, {\"d\": \"Day 7\", \"t\": \"Linz and Krems\"}, {\"d\": \"Day 8\", \"t\": \"Disem"
+    ],
+    [
+    "      stayTitle: \"S.S. Beatrice or S.S. Emilie\",",
+    "      stayTitle: \"Riverside Mozart\","
+    ],
+    [
+    "      stayBody: \"Uniworld's boutique river ships. Riverview staterooms and suites with Savoir beds and fine linens.\",",
+    "      stayBody: \"An all suite ship for up to 162 guests. Suites are among the largest on any river, and every suite has a butler.\","
+    ],
+    [
+    "\"k\": \"Per person\", \"v\": \"From $4,549\"}, {\"k\": \"Solo travelers\", \"v\": \"Single supplement applies\"}, {\"k\": \"Based on\", \"v\": \"Double occupancy\"}, {\"k\": \"Airfare\", \"v\": \"Not",
+    "\"k\": \"Per person\", \"v\": \"From approx. $5,050\"}, {\"k\": \"Solo travelers\", \"v\": \"To be confirmed\"}, {\"k\": \"Fare options\", \"v\": \"Full board to all inclusive\"}, {\"k\": \"Airfare\", \"v\": \"Not"
+    ],
+    [
+    "uded: [\"All meals on board\", \"Unlimited drinks, including wine and spirits\", \"Six days of guided excursions\", \"Gratuities for crew and cruise manager\", \"Bikes and walking sticks\", \"Free Wi-Fi\"],",
+    "uded: [\"All meals on board\", \"Butler service\", \"Gratuities\", \"Free Wi-Fi\", \"Drinks and excursions with the all inclusive fare\"],"
+    ],
+    [
+    "      excluded: \"airfare, airport transfers and optional Prague extensions\"",
+    "      excluded: \"airfare and transfers\""
     ]
     ];
+  /* Main page trip details to add or replace, by trip id. */
+  var DETAILS_PATCH = {"ce1": {"length": "10 days, 9 nights", "route": "Budapest to Prague", "level": "Small group, up to 18 guests", "overview": "Discover three grand capitals of Central Europe: Budapest, Vienna and Prague. Local experts lead every visit, with a winery stop in Moravia on the way.", "highlights": ["A private Danube night cruise in Budapest", "A Mozarthaus concert in Vienna", "Klimt at the Belvedere", "A Moravian winery", "Prague's Strahov Monastery library"], "days": [["Days 1 to 3", "Budapest"], ["Days 4 to 6", "Bratislava and Vienna"], ["Day 7", "Moravia, then Prague"], ["Days 8 to 10", "Prague"]], "note": "From approx. $11,000 per person.", "source": "https://www.abercrombiekent.com/journeys/small-group-journeys/wonders-of-budapest-vienna-and-prague", "sourceName": "Abercrombie & Kent"}, "ic1": {"length": "6 days, 5 nights", "route": "Reykjavik round trip", "level": "Small group, up to 15 guests", "overview": "Explore Iceland's south coast under the midnight sun. Walk to waterfalls and black sand beaches, step onto a glacier and see icebergs in the Glacier Lagoon.", "highlights": ["Thingvellir and the Golden Circle", "Waterfalls and black sand beaches", "A guided glacier walk", "Jökulsárlón Glacier Lagoon", "Long summer days"], "days": [["Day 1", "Meet in Reykjavik"], ["Days 2 to 3", "Golden Circle and the south coast"], ["Day 4", "Glacier walk and Jökulsárlón"], ["Days 5 to 6", "Back to Reykjavik"]], "note": "From $8,500 per person.", "source": "https://www.classicjourneys.com/trip/iceland-adventure-tour/", "sourceName": "Classic Journeys"}, "fp1": {"length": "8 days, 7 nights", "route": "Papeete round trip", "level": "Aboard Silver Whisper", "overview": "Sail the Society Islands on the all inclusive Silver Whisper. Call at Moorea, Taha'a, Raiatea and Huahine, then end with two days in Bora Bora.", "highlights": ["Two days in Bora Bora", "Vanilla scented Taha'a", "Sacred Raiatea", "Moorea's dramatic peaks", "Lagoons for swimming and snorkeling"], "days": [["Day 1", "Board in Papeete"], ["Days 2 to 5", "Moorea, Taha'a, Raiatea and Huahine"], ["Days 6 to 7", "Bora Bora"], ["Day 8", "Disembark in Papeete"]], "note": "From approx. $3,500 per person, all inclusive.", "source": "https://www.silversea.com/destinations/french-polynesia-pacific-cruise/papeete-tahiti-to-papeete-tahiti-wh281119007.html", "sourceName": "Silversea"}, "u1": {"length": "8 days, 7 nights", "route": "Vienna round trip", "level": "Aboard Riverside Mozart", "overview": "A festive Danube cruise from Vienna aboard the all suite Riverside Mozart. Visit Christmas markets in Austria and Germany, with two days in Vienna.", "highlights": ["Vienna and its Christmas markets", "Melk Abbey above the Danube", "Linz and Passau markets", "Krems in the Wachau Valley", "Butler service in every suite"], "days": [["Days 1 to 2", "Board in Vienna and visit its markets"], ["Day 3", "Melk"], ["Day 4", "Mauthausen and Linz"], ["Day 5", "Passau, Germany"], ["Days 6 to 7", "Linz and Krems"], ["Day 8", "Disembark in Vienna"]], "note": "From approx. $5,050 per person.", "source": "https://riverside-cruises.com/en/routen/27-X-VP4PV3", "sourceName": "Riverside Luxury Cruises"}, "t8": {"length": "8 days, 7 nights", "route": "Baltra or Santa Cruz Island", "level": "Aboard the superyacht Aqua Mare", "overview": "Small group expedition cruising through the Galápagos on a luxury superyacht. Days bring guided hikes, snorkeling, and close wildlife encounters, with fine dining back on board.", "highlights": ["Just eight guests per naturalist guide", "Hikes, snorkeling, kayaking, and paddle boarding", "Penguins, blue footed boobies, giant tortoises, and sea lions", "A sun deck, jacuzzi, and panoramic lounge", "Menus by chef Pedro Miguel Schiaffino"], "days": [], "note": "Choose the East or West route, or combine both for 14 nights. A day by day plan will follow once a route is chosen.", "source": "https://www.aquaexpeditions.com/destinations/galapagos-cruise", "sourceName": "Aqua Expeditions"}, "m1": {"length": "8 days, 7 nights", "route": "Ho Chi Minh City to Phnom Penh", "level": "Aboard the 40 guest Aqua Mekong", "overview": "Cruise the lower Mekong through Cambodia and Vietnam on an intimate expedition ship. Small group outings include kayaking, cycling, and village visits.", "highlights": ["A traditional Khmer Apsara dance", "Floating villages and markets on Tonle Sap Lake", "Silk weaving on Silk Island", "A silversmith village", "A monk's blessing in a floating village"], "days": [], "note": "A day by day plan will follow once the cruise length is chosen.", "source": "https://www.aquaexpeditions.com/destinations/mekong-river-cruise", "sourceName": "Aqua Expeditions"}};
   function fixSrc(t) {
     for (var i = 0; i < SRC_FIXES.length; i++) t = t.split(SRC_FIXES[i][0]).join(SRC_FIXES[i][1]);
+    var k = t.indexOf('const details = ');
+    if (k >= 0) {
+      var s = k + 16, e = t.indexOf(';\n', s);
+      try {
+        var det = JSON.parse(t.slice(s, e));
+        for (var id in DETAILS_PATCH) det[id] = DETAILS_PATCH[id];
+        t = t.slice(0, s) + JSON.stringify(det) + t.slice(e);
+      } catch (err) {}
+    }
     return t;
   }
   function interp(str, scope) {
@@ -171,6 +362,7 @@
 
   function render() {
     var vals = comp.renderVals();
+    if (vals && vals.name && vals.subtitle && document.title !== vals.name) document.title = vals.name;
     patch(mount, build(tplRoot.content.childNodes, [vals], []));
   }
 
@@ -229,6 +421,7 @@
 
   function start() {
     tplRoot = document.getElementById('dc-tpl');
+    if (!tplRoot && window.TRIP_TPL) { tplRoot = document.createElement('template'); tplRoot.innerHTML = window.TRIP_TPL; }
     mount = document.getElementById('dc-root');
     var src = document.querySelector('script[type="text/x-dc"]');
     var props = {};
