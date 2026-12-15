@@ -38,10 +38,38 @@
   var TEXT_FIXES = [
     ['A confirmation is on its way to your email. ', ''],
     ['to offer new, shared experiences', 'to offer exciting, shared experiences'],
-    ['Dates may shift, and nothing', 'Dates may shift slightly, and nothing']
+    ['Dates may shift, and nothing', 'Dates may shift slightly, and nothing'],
+    [' We hope it opens the door to new destinations, lasting friendships and rich cultural experiences.', '']
   ];
   function fixText(t) {
     for (var i = 0; i < TEXT_FIXES.length; i++) t = t.split(TEXT_FIXES[i][0]).join(TEXT_FIXES[i][1]);
+    return t;
+  }
+  /* Trip data updates for the main page, applied to its script before it runs: [old text, new text]. */
+  var SRC_FIXES = [
+    [
+    "\n      { id: 'r1', page: 'rovos-rail.html', name: 'Rovos Rail: Southern Africa by Luxury Train', by: 'With Rovos Rail', dates: 'November 2028', photo: 'images/999cf47ac7280e2cd87874a297ee5117.jpg', photoAlt: 'A Rovos Rail carriage beside a lily pond and fountain' },",
+    ""
+    ],
+    [
+    "      { id: 'a1',",
+    "      { id: 'r1', page: 'rovos-rail.html', name: 'Rovos Rail Golf Safari', by: 'With Rovos Rail', dates: 'September 6 to 15, 2028', photo: 'images/999cf47ac7280e2cd87874a297ee5117.jpg', photoAlt: 'A Rovos Rail carriage beside a lily pond and fountain' },\n      { id: 'a1',"
+    ],
+    [
+    "\"r1\": {\"length\": \"Route to be chosen\", \"route\": \"Southern Africa\", \"level\": \"Restored Edwardian carriages, up to 72 guests\", \"overview\": \"Travel through southern Africa aboard restored Edwardian carriages, with fine dining and all meals and drinks included. The classic route links Pretoria and Cape Town through the Great Karoo and the Winelands.\", \"highlights\": [\"Pretoria to Cape Town through the Karoo and the Winelands\", \"Elegant suites with private bathrooms\", \"Restaurant and observation cars\", \"Meals, drinks, and excursions included\", \"A formal dinner each evening\"], \"days\": [], \"note\": \"Rovos Rail also runs longer journeys to Victoria Falls, Namibia, and beyond. The route and day by day plan will follow once chosen.\", \"source\": \"https://rovos.com\", \"sourceName\": \"Rovos Rail\"}",
+    "\"r1\": {\"length\": \"10 days, 9 nights\", \"route\": \"Pretoria round trip\", \"level\": \"Restored Edwardian carriages\", \"overview\": \"Play South Africa's finest courses by luxury train. Tee off at Sun City, the Drakensberg, Durban and Eswatini, with game drives in Hluhluwe and Kruger. Non golfers have their own outings each day.\", \"highlights\": [\"Five rounds of golf, green fees and carts included\", \"Gary Player Country Club at Sun City\", \"Game drives in Hluhluwe and Kruger\", \"Royal Swazi in the Kingdom of Eswatini\", \"A full program for non golfers\"], \"days\": [[\"Day 1\", \"Depart Pretoria\"], [\"Days 2 to 5\", \"Sun City, the Drakensberg and Durban\"], [\"Days 6 to 8\", \"Hluhluwe, Eswatini and Kruger\"], [\"Day 9\", \"Golf at Highland Gate\"], [\"Day 10\", \"Return to Pretoria\"]], \"note\": \"Approx. $8,500 to $12,000 per person, depending on suite.\", \"source\": \"https://rovos.com\", \"sourceName\": \"Rovos Rail\"}"
+    ],
+    [
+    "\"t10\": {\"length\": \"5 days, 4 nights\", \"route\": \"Salt Lake City to Denver\", \"level\": \"Aboard the glass domed Canyon Spirit\", \"overview\": \"Ride by daylight from Salt Lake City through Utah's canyons to Moab, then into the Rockies and on to Denver. Each night is spent in a different town, with time to explore.\", \"highlights\": [\"Daylight only rail views of canyons and mountain passes\", \"Red rock country around Moab\", \"Hot springs in Glenwood Springs\", \"Crossing the Continental Divide\", \"Time to explore Denver\"], \"days\": [[\"Day 1\", \"Arrive in Salt Lake City\"], [\"Day 2\", \"By rail through Price River Canyon to Moab\"], [\"Day 3\", \"Morning in Moab, then on to Glenwood Springs\"], [\"Day 4\", \"Along the Colorado River and over the Divide to Denver\"], [\"Day 5\", \"Free time in Denver, then home\"]], \"note\": \"The package you linked adds national park visits. This outline shows the base rail journey.\", \"source\": \"https://www.canyonspirit.com/packages/rockies-red-rocks-threeday-rail-classic-national-parks\", \"sourceName\": \"Canyon Spirit\"}",
+    "\"t10\": {\"length\": \"4 days, 3 nights\", \"route\": \"Moab to Denver\", \"level\": \"Aboard the glass domed Canyon Spirit\", \"overview\": \"Start in Moab, gateway to Arches and Canyonlands. Two days of daylight rail carry you into Colorado and on to Denver. Each night is spent in a different town.\", \"highlights\": [\"Daylight only rail views of canyons and mountain passes\", \"Red rock country around Moab\", \"Hot springs in Glenwood Springs\", \"Crossing the Continental Divide\", \"A free day in Denver\"], \"days\": [[\"Day 1\", \"Arrive in Moab\"], [\"Day 2\", \"Afternoon train to Glenwood Springs\"], [\"Day 3\", \"By rail over the Divide to Denver\"], [\"Day 4\", \"Free day in Denver, then home\"]], \"note\": \"From approx. $2,200 per person. Park tours near Moab can be added.\", \"source\": \"https://www.canyonspirit.com/packages/rockies-red-rocks-twoday-rail-classic\", \"sourceName\": \"Canyon Spirit\"}"
+    ],
+    [
+    "A discounted member rate on rooms",
+    "Discounted rooms and rounds of golf"
+    ]
+    ];
+  function fixSrc(t) {
+    for (var i = 0; i < SRC_FIXES.length; i++) t = t.split(SRC_FIXES[i][0]).join(SRC_FIXES[i][1]);
     return t;
   }
   function interp(str, scope) {
@@ -204,7 +232,7 @@
       var defs = JSON.parse(src.getAttribute('data-props') || '{}');
       for (var k in defs) if (k.charAt(0) !== '$' && defs[k] && 'default' in defs[k]) props[k] = defs[k]['default'];
     } catch (e) {}
-    var Component = new Function('DCLogic', src.textContent + '\nreturn Component;')(DCLogic);
+    var Component = new Function('DCLogic', fixSrc(src.textContent) + '\nreturn Component;')(DCLogic);
     comp = new Component(props);
     render();
     if (location.hash) {
