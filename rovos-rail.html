@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rovos Rail: Southern Africa by Luxury Train</title>
+<title>Rovos Rail Golf Safari</title>
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
@@ -226,29 +226,29 @@ class Component extends DCLogic {
       submitInterest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
     };
     const ph = (n, s) => Array.from({ length: n }, () => s);
-    // Trip: Rovos Rail: Southern Africa by Luxury Train (Rovos Rail). Same layout as index.html.
+    // Trip: Rovos Rail Golf Safari (Rovos Rail). Same layout as index.html.
     return {
       ...ui,
       cta: this.props.cta ?? '#F2B33D',
       stage: "Now Gathering Interest",
       interestBy: "[Date]",
       stageNote: "This trip is not open for booking yet. Tell us you would like to go. If enough members are interested, we will plan it and let you know.",
-      name: "Rovos Rail: Southern Africa by Luxury Train",
-      subtitle: "With Rovos Rail · November 2028 · Southern Africa",
-      facts: [{"label": "Dates", "value": "November 2028"}, {"label": "Length", "value": "To be confirmed"}, {"label": "Route", "value": "Route to be chosen"}, {"label": "Price Range", "value": "To be confirmed", "star": true}, {"label": "Group Size", "value": "Up to 72 guests"}, {"label": "Activity Level", "value": "1: Easy"}, {"label": "Travel Style", "value": "Luxury train journey"}],
-      overview: "Travel through southern Africa aboard restored Edwardian carriages. Fine dining and drinks are part of the journey. The classic route links Pretoria and Cape Town.",
-      highlights: ["Pretoria to Cape Town through the Karoo", "Elegant suites with private bathrooms", "Restaurant and observation cars", "Off train excursions", "A formal dinner each evening"],
+      name: "Rovos Rail Golf Safari",
+      subtitle: "With Rovos Rail · September 6 to 15, 2028 · South Africa and Eswatini",
+      facts: [{"label": "Dates", "value": "September 6 to 15, 2028"}, {"label": "Length", "value": "10 days, 9 nights"}, {"label": "Route", "value": "Pretoria round trip"}, {"label": "Price Range", "value": "Approx. $8,500 to $12,000 per person", "star": true}, {"label": "Group Size", "value": "Minimum of 10 travelers"}, {"label": "Activity Level", "value": "1: Easy"}, {"label": "Travel Style", "value": "Luxury train journey"}],
+      overview: "Play South Africa's finest courses by luxury train. Restored Edwardian carriages are your hotel for nine nights. Tee off at Sun City, the Drakensberg, Durban and Eswatini. Add game drives in Hluhluwe and Kruger. Non golfers enjoy game drives, battlefield tours and cultural outings, then everyone meets for dinner.",
+      highlights: ["Five rounds of golf, green fees and carts included", "Gary Player Country Club at Sun City", "Game drives in Hluhluwe and Kruger", "Royal Swazi in the Kingdom of Eswatini", "A full program for non golfers"],
       hasPhotos: false,
       hero: {"src": "images/999cf47ac7280e2cd87874a297ee5117.jpg", "alt": "A Rovos Rail carriage beside a lily pond and fountain", "none": false},
       photos: [],
-      fit: [{"title": "Pace and activity", "body": "Easy. Most time is spent on board, with short excursions."}, {"title": "Ideal for", "body": "Couples and friends who love slow, elegant travel."}, {"title": "Getting there", "body": "Fly into Johannesburg or Cape Town, depending on the route."}, {"title": "Good to know", "body": "Rovos also runs longer journeys to Victoria Falls and Namibia."}],
+      fit: [{"title": "Pace and activity", "body": "Easy. Golf most mornings with short transfers. Game drives start early."}, {"title": "Ideal for", "body": "Golfers and their partners. Non golfers have their own outings each day."}, {"title": "Getting there", "body": "Fly into Johannesburg. The train leaves from Pretoria, about an hour away."}, {"title": "Good to know", "body": "Deluxe or Royal suites are best for the extra room for golf clubs."}],
       levels: [{"label": "1 Easy", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "2 Moderate", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "3 Active", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "4 Challenging", "bg": "#E8EEF3", "fg": "#1E2422"}],
-      days: [{"d": "Itinerary", "t": "The route and day by day plan will follow once chosen"}],
-      stayTitle: "Rovos Rail suites",
-      stayBody: "Restored Edwardian carriages with 36 suites, each with a private bathroom.",
-      price: [{"k": "Per person", "v": "To be confirmed"}, {"k": "Solo travelers", "v": "To be confirmed"}, {"k": "Based on", "v": "Route to be chosen"}, {"k": "Airfare", "v": "Not included"}],
-      included: ["Meals and drinks on board", "Off train excursions"],
-      excluded: "airfare"
+      days: [{"d": "Day 1", "t": "Depart Pretoria at noon"}, {"d": "Day 2", "t": "Golf at Sun City"}, {"d": "Day 3", "t": "A day at leisure on the train"}, {"d": "Day 4", "t": "Golf at Champagne Sports Resort in the Drakensberg"}, {"d": "Day 5", "t": "Golf in Durban"}, {"d": "Day 6", "t": "Early game drive in Hluhluwe Imfolozi Park"}, {"d": "Day 7", "t": "Golf at Royal Swazi in Eswatini"}, {"d": "Day 8", "t": "Game drive in Kruger National Park"}, {"d": "Day 9", "t": "Golf at Highland Gate"}, {"d": "Day 10", "t": "Return to Pretoria by mid morning"}],
+      stayTitle: "Nine nights on board",
+      stayBody: "Restored Edwardian carriages with private suites and bathrooms. Pullman, Deluxe and Royal suites are offered.",
+      price: [{"k": "Pullman suite", "v": "Approx. $8,500"}, {"k": "Deluxe suite", "v": "Approx. $12,000"}, {"k": "Solo travelers", "v": "From approx. $11,900"}, {"k": "Airfare", "v": "Not included"}],
+      included: ["Nine nights on Rovos Rail", "All meals and drinks on board", "Five rounds of golf with carts", "Game drives and non golfer outings", "Transfers and entrance fees"],
+      excluded: "airfare, hotels before and after the train, gratuities and travel insurance"
     };
   }
 }
