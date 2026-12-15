@@ -90,6 +90,8 @@
       if (n.localName === 'label' && /^\s*Phone/.test(n.textContent)) continue;
       /* The opening intro line on the main page was removed. */
       if (n.localName === 'p' && /^\s*The Town Club is developing this program/.test(n.textContent)) continue;
+      /* The Questions contact block in the footer was removed. */
+      if (n.localName === 'div' && n.firstElementChild && n.firstElementChild.textContent.trim() === 'Questions?') continue;
       if (n.localName === 'template' && n.hasAttribute('data-if')) {
         if (lookup(whole(n.getAttribute('data-if')) || 'false', scope)) build(n.content.childNodes, scope, out);
         continue;
