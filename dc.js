@@ -39,7 +39,8 @@
     ['A confirmation is on its way to your email. ', ''],
     ['to offer new, shared experiences', 'to offer exciting, shared experiences'],
     ['Dates may shift, and nothing', 'Dates may shift slightly, and nothing'],
-    [' We hope it opens the door to new destinations, lasting friendships and rich cultural experiences.', '']
+    [' We hope it opens the door to new destinations, lasting friendships and rich cultural experiences.', ''],
+    ['Upcoming Trips', 'Potential Trips']
   ];
   function fixText(t) {
     for (var i = 0; i < TEXT_FIXES.length; i++) t = t.split(TEXT_FIXES[i][0]).join(TEXT_FIXES[i][1]);
@@ -250,10 +251,18 @@
     [
     "      { id: 't2',",
     "      { id: 'sc1', page: 'scotland.html', name: 'Scottish Highland Fling', by: 'With Globus', dates: 'August 10 to 19, 2028', photo: 'scotland-photo.jpg', photoAlt: 'Green Highland valley with heather and yellow wildflowers below misty hills' },\n      { id: 't2',"
+    ],
+    [
+    "      { id: 'ic1',",
+    "      { id: 'qc1', page: 'quebec.html', name: 'Québec and Charlevoix', by: 'With Classic Journeys', dates: 'June 2027', photo: 'quebec-photo.jpg', photoAlt: 'The Château Frontenac above Old Québec and the St. Lawrence River at sunset' },\n      { id: 'ic1',"
+    ],
+    [
+    "      { id: 't3',",
+    "      { id: 'pe1', page: 'peaks-europe.html', name: 'Peaks of Europe: The Alps to the Dolomites', by: 'With Collette', dates: 'August 2027', photo: 'peaks-photo.jpg', photoAlt: 'Flower lined river in Chamonix with snowy Mont Blanc behind' },\n      { id: 't3',"
     ]
     ];
   /* Main page trip details to add or replace, by trip id. */
-  var DETAILS_PATCH = {"sc1": {"length": "10 days, 9 nights", "route": "Edinburgh to Glasgow", "level": "Guided coach tour", "overview": "Loop through the Highlands from Edinburgh to Glasgow. Visit Orkney, Skye and Iona, with the Royal Edinburgh Military Tattoo in August.", "highlights": ["The Royal Edinburgh Military Tattoo", "Edinburgh Castle", "A day in the Orkney Islands", "The Isle of Skye", "Iona Abbey and a whisky distillery"], "days": [["Days 1 to 2", "Edinburgh and the Tattoo"], ["Days 3 to 5", "Inverness, Thurso and Orkney"], ["Days 6 to 7", "Gairloch, Skye and Glencoe"], ["Day 8", "Mull and Iona"], ["Days 9 to 10", "Loch Lomond and Glasgow"]], "note": "From approx. $5,000 per person.", "source": "https://www.globusjourneys.com/tour/scottish-highland-fling/gm/", "sourceName": "Globus"}, "ce1": {"length": "10 days, 9 nights", "route": "Budapest to Prague", "level": "Small group, up to 18 guests", "overview": "Discover three grand capitals of Central Europe: Budapest, Vienna and Prague. Local experts lead every visit, with a winery stop in Moravia on the way.", "highlights": ["A private Danube night cruise in Budapest", "A Mozarthaus concert in Vienna", "Klimt at the Belvedere", "A Moravian winery", "Prague's Strahov Monastery library"], "days": [["Days 1 to 3", "Budapest"], ["Days 4 to 6", "Bratislava and Vienna"], ["Day 7", "Moravia, then Prague"], ["Days 8 to 10", "Prague"]], "note": "From approx. $11,000 per person.", "source": "https://www.abercrombiekent.com/journeys/small-group-journeys/wonders-of-budapest-vienna-and-prague", "sourceName": "Abercrombie & Kent"}, "ic1": {"length": "6 days, 5 nights", "route": "Reykjavik round trip", "level": "Small group, up to 15 guests", "overview": "Explore Iceland's south coast under the midnight sun. Walk to waterfalls and black sand beaches, step onto a glacier and see icebergs in the Glacier Lagoon.", "highlights": ["Thingvellir and the Golden Circle", "Waterfalls and black sand beaches", "A guided glacier walk", "Jökulsárlón Glacier Lagoon", "Long summer days"], "days": [["Day 1", "Meet in Reykjavik"], ["Days 2 to 3", "Golden Circle and the south coast"], ["Day 4", "Glacier walk and Jökulsárlón"], ["Days 5 to 6", "Back to Reykjavik"]], "note": "From $8,500 per person.", "source": "https://www.classicjourneys.com/trip/iceland-adventure-tour/", "sourceName": "Classic Journeys"}, "fp1": {"length": "8 days, 7 nights", "route": "Papeete round trip", "level": "Aboard Silver Whisper", "overview": "Sail the Society Islands on the all inclusive Silver Whisper. Call at Moorea, Taha'a, Raiatea and Huahine, then end with two days in Bora Bora.", "highlights": ["Two days in Bora Bora", "Vanilla scented Taha'a", "Sacred Raiatea", "Moorea's dramatic peaks", "Lagoons for swimming and snorkeling"], "days": [["Day 1", "Board in Papeete"], ["Days 2 to 5", "Moorea, Taha'a, Raiatea and Huahine"], ["Days 6 to 7", "Bora Bora"], ["Day 8", "Disembark in Papeete"]], "note": "From approx. $3,500 per person, all inclusive.", "source": "https://www.silversea.com/destinations/french-polynesia-pacific-cruise/papeete-tahiti-to-papeete-tahiti-wh281119007.html", "sourceName": "Silversea"}, "u1": {"length": "8 days, 7 nights", "route": "Vienna round trip", "level": "Aboard Riverside Mozart", "overview": "A festive Danube cruise from Vienna aboard the all suite Riverside Mozart. Visit Christmas markets in Austria and Germany, with two days in Vienna.", "highlights": ["Vienna and its Christmas markets", "Melk Abbey above the Danube", "Linz and Passau markets", "Krems in the Wachau Valley", "Butler service in every suite"], "days": [["Days 1 to 2", "Board in Vienna and visit its markets"], ["Day 3", "Melk"], ["Day 4", "Mauthausen and Linz"], ["Day 5", "Passau, Germany"], ["Days 6 to 7", "Linz and Krems"], ["Day 8", "Disembark in Vienna"]], "note": "From approx. $5,050 per person.", "source": "https://riverside-cruises.com/en/routen/27-X-VP4PV3", "sourceName": "Riverside Luxury Cruises"}, "t8": {"length": "8 days, 7 nights", "route": "Baltra or Santa Cruz Island", "level": "Aboard the superyacht Aqua Mare", "overview": "Small group expedition cruising through the Galápagos on a luxury superyacht. Days bring guided hikes, snorkeling, and close wildlife encounters, with fine dining back on board.", "highlights": ["Just eight guests per naturalist guide", "Hikes, snorkeling, kayaking, and paddle boarding", "Penguins, blue footed boobies, giant tortoises, and sea lions", "A sun deck, jacuzzi, and panoramic lounge", "Menus by chef Pedro Miguel Schiaffino"], "days": [], "note": "Choose the East or West route, or combine both for 14 nights. A day by day plan will follow once a route is chosen.", "source": "https://www.aquaexpeditions.com/destinations/galapagos-cruise", "sourceName": "Aqua Expeditions"}, "m1": {"length": "8 days, 7 nights", "route": "Ho Chi Minh City to Phnom Penh", "level": "Aboard the 40 guest Aqua Mekong", "overview": "Cruise the lower Mekong through Cambodia and Vietnam on an intimate expedition ship. Small group outings include kayaking, cycling, and village visits.", "highlights": ["A traditional Khmer Apsara dance", "Floating villages and markets on Tonle Sap Lake", "Silk weaving on Silk Island", "A silversmith village", "A monk's blessing in a floating village"], "days": [], "note": "A day by day plan will follow once the cruise length is chosen.", "source": "https://www.aquaexpeditions.com/destinations/mekong-river-cruise", "sourceName": "Aqua Expeditions"}};
+  var DETAILS_PATCH = {"qc1": {"length": "6 days, 5 nights", "route": "Québec City round trip", "level": "Small group, up to 18 guests", "overview": "A walking tour of Old Québec and the Charlevoix region, with whale watching in the Saguenay Fjord and two national parks.", "highlights": ["Old Québec and the Château Frontenac", "Whale watching in the Saguenay Fjord", "Fairmont Le Manoir Richelieu", "Grands-Jardins National Park", "Île d'Orléans and Montmorency Falls"], "days": [["Day 1", "Québec City"], ["Days 2 to 3", "La Malbaie and Tadoussac"], ["Days 4 to 5", "Baie-St-Paul and Grands-Jardins"], ["Day 6", "Île d'Orléans, then depart"]], "note": "From approx. $5,000 per person.", "source": "https://www.classicjourneys.com/trip/quebec-charlevoix/", "sourceName": "Classic Journeys"}, "pe1": {"length": "12 days, 11 nights", "route": "Chamonix to Venice", "level": "Guided coach tour", "overview": "Cross the Alps through France, Switzerland, Liechtenstein, Austria and Italy, from Mont Blanc to the Dolomites.", "highlights": ["Chamonix below Mont Blanc", "The Jungfraujoch, Top of Europe", "The GoldenPass train", "Lucerne, Innsbruck and Cortina", "Prosecco and a Venetian villa"], "days": [["Days 1 to 3", "Chamonix and Annecy"], ["Days 4 to 6", "Gstaad, Grindelwald and the Jungfraujoch"], ["Days 7 to 8", "Lucerne and Seefeld"], ["Days 9 to 11", "Innsbruck, the Dolomites and Cortina"], ["Day 12", "Depart from Venice"]], "note": "From approx. $6,700 per person.", "source": "https://www.gocollette.com/en-us/tours/europe/switzerland/peaks-of-europe", "sourceName": "Collette"}, "sc1": {"length": "10 days, 9 nights", "route": "Edinburgh to Glasgow", "level": "Guided coach tour", "overview": "Loop through the Highlands from Edinburgh to Glasgow. Visit Orkney, Skye and Iona, with the Royal Edinburgh Military Tattoo in August.", "highlights": ["The Royal Edinburgh Military Tattoo", "Edinburgh Castle", "A day in the Orkney Islands", "The Isle of Skye", "Iona Abbey and a whisky distillery"], "days": [["Days 1 to 2", "Edinburgh and the Tattoo"], ["Days 3 to 5", "Inverness, Thurso and Orkney"], ["Days 6 to 7", "Gairloch, Skye and Glencoe"], ["Day 8", "Mull and Iona"], ["Days 9 to 10", "Loch Lomond and Glasgow"]], "note": "From approx. $5,000 per person.", "source": "https://www.globusjourneys.com/tour/scottish-highland-fling/gm/", "sourceName": "Globus"}, "ce1": {"length": "10 days, 9 nights", "route": "Budapest to Prague", "level": "Small group, up to 18 guests", "overview": "Discover three grand capitals of Central Europe: Budapest, Vienna and Prague. Local experts lead every visit, with a winery stop in Moravia on the way.", "highlights": ["A private Danube night cruise in Budapest", "A Mozarthaus concert in Vienna", "Klimt at the Belvedere", "A Moravian winery", "Prague's Strahov Monastery library"], "days": [["Days 1 to 3", "Budapest"], ["Days 4 to 6", "Bratislava and Vienna"], ["Day 7", "Moravia, then Prague"], ["Days 8 to 10", "Prague"]], "note": "From approx. $11,000 per person.", "source": "https://www.abercrombiekent.com/journeys/small-group-journeys/wonders-of-budapest-vienna-and-prague", "sourceName": "Abercrombie & Kent"}, "ic1": {"length": "6 days, 5 nights", "route": "Reykjavik round trip", "level": "Small group, up to 15 guests", "overview": "Explore Iceland's south coast under the midnight sun. Walk to waterfalls and black sand beaches, step onto a glacier and see icebergs in the Glacier Lagoon.", "highlights": ["Thingvellir and the Golden Circle", "Waterfalls and black sand beaches", "A guided glacier walk", "Jökulsárlón Glacier Lagoon", "Long summer days"], "days": [["Day 1", "Meet in Reykjavik"], ["Days 2 to 3", "Golden Circle and the south coast"], ["Day 4", "Glacier walk and Jökulsárlón"], ["Days 5 to 6", "Back to Reykjavik"]], "note": "From $8,500 per person.", "source": "https://www.classicjourneys.com/trip/iceland-adventure-tour/", "sourceName": "Classic Journeys"}, "fp1": {"length": "8 days, 7 nights", "route": "Papeete round trip", "level": "Aboard Silver Whisper", "overview": "Sail the Society Islands on the all inclusive Silver Whisper. Call at Moorea, Taha'a, Raiatea and Huahine, then end with two days in Bora Bora.", "highlights": ["Two days in Bora Bora", "Vanilla scented Taha'a", "Sacred Raiatea", "Moorea's dramatic peaks", "Lagoons for swimming and snorkeling"], "days": [["Day 1", "Board in Papeete"], ["Days 2 to 5", "Moorea, Taha'a, Raiatea and Huahine"], ["Days 6 to 7", "Bora Bora"], ["Day 8", "Disembark in Papeete"]], "note": "From approx. $3,500 per person, all inclusive.", "source": "https://www.silversea.com/destinations/french-polynesia-pacific-cruise/papeete-tahiti-to-papeete-tahiti-wh281119007.html", "sourceName": "Silversea"}, "u1": {"length": "8 days, 7 nights", "route": "Vienna round trip", "level": "Aboard Riverside Mozart", "overview": "A festive Danube cruise from Vienna aboard the all suite Riverside Mozart. Visit Christmas markets in Austria and Germany, with two days in Vienna.", "highlights": ["Vienna and its Christmas markets", "Melk Abbey above the Danube", "Linz and Passau markets", "Krems in the Wachau Valley", "Butler service in every suite"], "days": [["Days 1 to 2", "Board in Vienna and visit its markets"], ["Day 3", "Melk"], ["Day 4", "Mauthausen and Linz"], ["Day 5", "Passau, Germany"], ["Days 6 to 7", "Linz and Krems"], ["Day 8", "Disembark in Vienna"]], "note": "From approx. $5,050 per person.", "source": "https://riverside-cruises.com/en/routen/27-X-VP4PV3", "sourceName": "Riverside Luxury Cruises"}, "t8": {"length": "8 days, 7 nights", "route": "Baltra or Santa Cruz Island", "level": "Aboard the superyacht Aqua Mare", "overview": "Small group expedition cruising through the Galápagos on a luxury superyacht. Days bring guided hikes, snorkeling, and close wildlife encounters, with fine dining back on board.", "highlights": ["Just eight guests per naturalist guide", "Hikes, snorkeling, kayaking, and paddle boarding", "Penguins, blue footed boobies, giant tortoises, and sea lions", "A sun deck, jacuzzi, and panoramic lounge", "Menus by chef Pedro Miguel Schiaffino"], "days": [], "note": "Choose the East or West route, or combine both for 14 nights. A day by day plan will follow once a route is chosen.", "source": "https://www.aquaexpeditions.com/destinations/galapagos-cruise", "sourceName": "Aqua Expeditions"}, "m1": {"length": "8 days, 7 nights", "route": "Ho Chi Minh City to Phnom Penh", "level": "Aboard the 40 guest Aqua Mekong", "overview": "Cruise the lower Mekong through Cambodia and Vietnam on an intimate expedition ship. Small group outings include kayaking, cycling, and village visits.", "highlights": ["A traditional Khmer Apsara dance", "Floating villages and markets on Tonle Sap Lake", "Silk weaving on Silk Island", "A silversmith village", "A monk's blessing in a floating village"], "days": [], "note": "A day by day plan will follow once the cruise length is chosen.", "source": "https://www.aquaexpeditions.com/destinations/mekong-river-cruise", "sourceName": "Aqua Expeditions"}};
   function fixSrc(t) {
     for (var i = 0; i < SRC_FIXES.length; i++) t = t.split(SRC_FIXES[i][0]).join(SRC_FIXES[i][1]);
     var k = t.indexOf('const details = ');
@@ -275,6 +284,52 @@
   }
   function whole(str) { var m = str.match(/^\s*\{\{([^}]+)\}\}\s*$/); return m ? m[1] : null; }
 
+  /* Questions? pop-up: shows the travel email, with Open Email and Copy Address buttons. */
+  var EMAIL = 'travel@thetownclub.org';
+  function questionsButton(size, spacing, height) {
+    return { tag: 'button', ns: 'http://www.w3.org/1999/xhtml', attrs: { type: 'button', style: 'display: inline-flex; align-items: center; padding: 0; border: none; background: transparent; color: #284D6A; font-family: inherit; font-size: ' + size + 'px; letter-spacing: ' + spacing + '; text-transform: uppercase; cursor: pointer; min-height: ' + height }, on: { click: openQuestions }, kids: [{ text: 'Questions?' }] };
+  }
+  var qaBox = null;
+  function el(tag, style, text) {
+    var e = document.createElement(tag);
+    if (style) e.setAttribute('style', style);
+    if (text) e.textContent = text;
+    return e;
+  }
+  function closeQuestions() { if (qaBox) { qaBox.remove(); qaBox = null; } }
+  function openQuestions() {
+    closeQuestions();
+    var back = el('div', 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(15, 34, 51, 0.62); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box');
+    back.addEventListener('click', function (e) { if (e.target === back) closeQuestions(); });
+    var box = el('div', "position: relative; width: 100%; max-width: 540px; background: #FFFFFF; border-top: 4px solid #284D6A; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); padding: 40px 36px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif; color: #1E2422; text-align: left");
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Questions');
+    var x = el('button', 'position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: none; border-radius: 50%; background: #F3EFE6; color: #284D6A; cursor: pointer; font-size: 20px; line-height: 1', '\u00d7');
+    x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', closeQuestions);
+    var addr = el('div', 'padding: 16px 18px; background: #FBF9F4; border: 1px solid #CCA558; font-size: 22px; color: #284D6A; user-select: all; -webkit-user-select: all; word-break: break-all', EMAIL);
+    var row = el('div', 'display: flex; flex-wrap: wrap; gap: 12px');
+    var open = el('a', 'display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; background: #F2B33D; color: #1D3A51; border: 1px solid #F2B33D; font-size: 13px; font-weight: bold; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none', 'Open Email');
+    open.href = 'mailto:' + EMAIL;
+    var copy = el('button', 'min-height: 48px; padding: 0 24px; background: transparent; color: #284D6A; border: 1px solid #284D6A; font-family: inherit; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer', 'Copy Address');
+    copy.type = 'button';
+    copy.addEventListener('click', function () {
+      try { navigator.clipboard.writeText(EMAIL); } catch (e) {}
+      try { var r = document.createRange(); r.selectNodeContents(addr); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+      copy.textContent = 'Copied';
+    });
+    row.appendChild(open); row.appendChild(copy);
+    box.appendChild(x);
+    box.appendChild(el('span', 'font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #49607F', 'Questions?'));
+    box.appendChild(el('h2', 'margin: 0; padding-right: 48px; font-size: 30px; line-height: 1.2; font-weight: normal', 'We would love to hear from you.'));
+    box.appendChild(el('p', 'margin: 0; font-size: 17px; line-height: 1.6; color: #3A423F', 'Email the Travel & Reciprocity Committee at:'));
+    box.appendChild(addr); box.appendChild(row);
+    box.appendChild(el('p', 'margin: 0; font-size: 15px; font-style: italic; line-height: 1.6; color: #4A524F', 'If your email does not open, copy the address above. Then paste it into a new message.'));
+    back.appendChild(box);
+    document.body.appendChild(back);
+    qaBox = back;
+    x.focus();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeQuestions(); });
+
   /* Build a light virtual tree from the template. */
   function build(nodes, scope, out) {
     for (var i = 0; i < nodes.length; i++) {
@@ -287,6 +342,8 @@
       if (n.localName === 'p' && /^\s*The Town Club is developing this program/.test(n.textContent)) continue;
       /* The Questions contact block in the footer was removed. */
       if (n.localName === 'div' && n.firstElementChild && n.firstElementChild.textContent.trim() === 'Questions?') continue;
+      /* The footer with the club name and address was removed. */
+      if (n.localName === 'footer') continue;
       if (n.localName === 'template' && n.hasAttribute('data-if')) {
         if (lookup(whole(n.getAttribute('data-if')) || 'false', scope)) build(n.content.childNodes, scope, out);
         continue;
@@ -312,7 +369,25 @@
         v.attrs[name] = interp(at.value, scope);
       }
       build((n.localName === 'template' ? n.content : n).childNodes, scope, v.kids);
+      var label = n.textContent.replace(/\s+/g, ' ').trim();
+      /* A Questions? button in the menu at the top of every page. */
+      if (n.localName === 'a' && label === 'Club Home' && n.parentNode && n.parentNode.localName === 'nav') {
+        out.push(questionsButton(13, '0.18em', '24px'));
+        out.push(v);
+        continue;
+      }
+      if (n.localName === 'a' && label === 'All Trips') {
+        out.push({ tag: 'div', ns: v.ns, attrs: { style: 'display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px' }, on: {}, kids: [questionsButton(15, '0.08em', '44px'), v] });
+        continue;
+      }
       out.push(v);
+      /* A line with the travel email under the main page introduction. */
+      if (n.localName === 'p' && /^Each trip is real\./.test(label)) {
+        out.push({ tag: 'p', ns: v.ns, attrs: { style: 'margin: 0; font-size: 17px; line-height: 1.6; color: #4A524F' }, on: {}, kids: [
+          { text: 'Questions? Write to us at ' },
+          { tag: 'a', ns: v.ns, attrs: { href: 'mailto:' + EMAIL, style: 'color: #284D6A' }, on: {}, kids: [{ text: EMAIL }] },
+          { text: '.' }] });
+      }
     }
     return out;
   }

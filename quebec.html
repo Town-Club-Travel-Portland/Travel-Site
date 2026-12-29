@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Québec and Charlevoix</title>
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9F4;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#1E2422}
+a{color:#284D6A}a:hover{color:#49607F}
+.tc-btn{transition:background-color 300ms,color 300ms,filter 300ms,box-shadow 300ms}
+.tc-gold{font-weight:bold;box-shadow:0 2px 10px rgba(242,179,61,0.35)}.tc-gold:hover{filter:brightness(0.93);box-shadow:0 4px 16px rgba(242,179,61,0.5)}
+.tc-ghost:hover{background:#284D6A !important;color:#FBF9F4 !important}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<script src="trip-template.js"></script>
+<script type="text/x-dc" data-dc-script data-props='{"cta":{"editor":"color","default":"#F2B33D","options":["#F2B33D","#CCA558","#E8893A"]},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false, sent: false }; }
+  renderVals() {
+    const ui = {
+      showModal: this.state.open,
+      showForm: this.state.open && !this.state.sent,
+      showThanks: this.state.open && this.state.sent,
+      openInterest: () => this.setState({ open: true, sent: false }),
+      closeInterest: () => this.setState({ open: false, sent: false }),
+      submitInterest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+    const ph = (n, s) => Array.from({ length: n }, () => s);
+    // Trip: Québec and Charlevoix (Classic Journeys). Shared layout in trip-template.js.
+    return {
+      ...ui,
+      cta: this.props.cta ?? '#F2B33D',
+      mapSrc: 'images/maps/Quebec.svg', mapLabel: 'Route Map', mapAlt: 'Route map of the trip',
+      stage: "Now Gathering Interest",
+      interestBy: "[Date]",
+      stageNote: "This trip is not open for booking yet. Tell us you would like to go. If enough members are interested, we will plan it and let you know.",
+      name: "Québec and Charlevoix",
+      subtitle: "With Classic Journeys · June 2027 · Québec City round trip",
+      facts: [{"label": "Dates", "value": "June 2027, exact dates to follow"}, {"label": "Length", "value": "6 days, 5 nights"}, {"label": "Route", "value": "Québec City round trip"}, {"label": "Price Range", "value": "From approx. $5,000 per person", "star": true}, {"label": "Group Size", "value": "Up to 18 guests"}, {"label": "Activity Level", "value": "2: Moderate"}, {"label": "Travel Style", "value": "Small group walking tour"}],
+      overview: "Feel the charm of France without crossing the ocean. Start in Old Québec beneath the Château Frontenac. Head into Charlevoix, a land of river views, farms and mountain parks. Watch for whales in the Saguenay Fjord. Finish on Île d'Orléans and at Montmorency Falls.",
+      highlights: ["Old Québec and the Château Frontenac terrace", "Whale watching in the Saguenay Fjord", "Two nights at Fairmont Le Manoir Richelieu", "A summit picnic in Grands-Jardins National Park", "Île d'Orléans and Montmorency Falls"],
+      hasPhotos: false,
+      hero: {"src": "quebec-photo.jpg", "alt": "The Château Frontenac above Old Québec and the St. Lawrence River at sunset", "none": false},
+      photos: [],
+      fit: [{"title": "Pace and activity", "body": "Moderate. Walks of 2 to 8 miles a day on paths and cobblestones, with some hills."}, {"title": "Ideal for", "body": "Active travelers who love food, history and the outdoors."}, {"title": "Getting there", "body": "Fly into Québec City. The tour starts and ends at the hotel."}, {"title": "Good to know", "body": "A passport is needed to enter Canada. June days are long and mild."}],
+      levels: [{"label": "1 Easy", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "2 Moderate", "bg": "#284D6A", "fg": "#FBF9F4"}, {"label": "3 Active", "bg": "#E8EEF3", "fg": "#1E2422"}, {"label": "4 Challenging", "bg": "#E8EEF3", "fg": "#1E2422"}],
+      days: [{"d": "Day 1", "t": "Arrive in Québec City and walk the Old Town"}, {"d": "Day 2", "t": "Hautes-Gorges National Park to La Malbaie"}, {"d": "Day 3", "t": "Whale watching in the Saguenay Fjord and Tadoussac"}, {"d": "Day 4", "t": "St-Joseph-de-la-Rive and Baie-St-Paul"}, {"d": "Day 5", "t": "Grands-Jardins National Park"}, {"d": "Day 6", "t": "Île d'Orléans and Montmorency Falls, then depart"}],
+      stayTitle: "Three handpicked hotels",
+      stayBody: "Le Germain Hotel Québec, Fairmont Le Manoir Richelieu and Le Germain Hotel Charlevoix.",
+      price: [{"k": "Per person", "v": "From approx. $5,000"}, {"k": "Solo travelers", "v": "Single supplement applies"}, {"k": "Based on", "v": "Double occupancy"}, {"k": "Airfare", "v": "Not included"}],
+      included: ["All breakfasts, 1 lunch and 4 dinners", "Handpicked hotels", "Local guides", "Whale watching cruise", "Luggage transfers"],
+      excluded: "airfare, tour leader tips and meals on your own"
+    };
+  }
+}
+</script>
+<script src="dc.js"></script>
+</body>
+</html>
